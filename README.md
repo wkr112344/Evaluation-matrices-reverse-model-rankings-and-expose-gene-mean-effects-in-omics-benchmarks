@@ -6,7 +6,7 @@ supplementary tables and the reproduction driver.
 
 > **Scope.** This repository is the reproducibility package only (manuscript ref. [25]). The G2CP
 > modelling framework described in the companion preprint (ref. [26]) is a separate project and
-> lives at <https://github.com/wkr112344/G2CP-virtual-cell-platform>. Nothing from that platform
+> lives at <https://github.com/wkr112344/G2CP-virtual-cell/tree/master/platform>. Nothing from that platform
 > is needed here: the reported contrasts are re-derived from frozen predictions.
 >
 > **Reviewers:** start at [`REPRODUCTION_MAP.md`](REPRODUCTION_MAP.md), then
@@ -20,8 +20,8 @@ The data and code state used for the submitted manuscript is the snapshot tagged
 the manuscript's identifiers). Check out the tag, or the commit it points at:
 
 ```bash
-git clone https://github.com/wkr112344/G2CP-virtual-cell.git
-cd G2CP-virtual-cell
+git clone https://github.com/wkr112344/Evaluation-matrices-reverse-model-rankings-and-expose-gene-mean-effects-in-omics-benchmarks.git
+cd Evaluation-matrices-reverse-model-rankings-and-expose-gene-mean-effects-in-omics-benchmarks
 git checkout gigascience-submission-20261209   # or the commit this tag points at
 ```
 
