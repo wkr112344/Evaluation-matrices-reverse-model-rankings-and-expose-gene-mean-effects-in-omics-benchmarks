@@ -93,7 +93,7 @@ Training data sources (public):
 `gigascience-submission-20261209`, which pins scripts, frozen prediction matrices,
 aligned reference matrices, figures and supplementary tables. No trained checkpoints are
 deposited: scoring is re-derived from the frozen predictions, which is what the reported
-contrasts need. The tag is the identifier to check out; the manuscript cites the commit it points at.
+contrasts need. The tag is the identifier to check out; the manuscript cites this repository by URL.
 Supplementary tables are named exactly as the manuscript cites them (S1–S31 plus S17b/S17c);
 the analysis-era numbering is preserved under `zenodo/supplementary/analysis_artifacts/` and
 mapped in `zenodo/supplementary/INDEX.md`. The earlier archive at 10.5281/zenodo.22720615
