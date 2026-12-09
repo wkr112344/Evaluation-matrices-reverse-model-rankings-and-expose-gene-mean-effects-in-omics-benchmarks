@@ -1,0 +1,45 @@
+cff-version: 1.2.0
+title: "Evaluation matrices reverse model rankings and expose gene-mean effects in omics benchmarks"
+message: "If you use this code or data, please cite the article and this snapshot."
+type: software
+version: "1.0.1"
+date-released: "2026-12-09"
+url: "https://github.com/wkr112344/G2CP-virtual-cell"
+repository-code: "https://github.com/wkr112344/G2CP-virtual-cell"
+authors:
+  - family-names: Wei
+    given-names: Kairui
+    orcid: "https://orcid.org/0009-0004-4372-0072"
+    affiliation: "College of Medical Engineering and Technology, Xinjiang Medical University, Urumqi, China"
+  - family-names: Wang
+    given-names: Yayu
+    affiliation: "College of Medical Engineering and Technology, Xinjiang Medical University, Urumqi, China"
+  - family-names: Ren
+    given-names: Jiayi
+    affiliation: "College of Medical Engineering and Technology, Xinjiang Medical University, Urumqi, China"
+  - family-names: Zhan
+    given-names: Lijing
+    orcid: "https://orcid.org/0009-0009-8863-4350"
+    affiliation: "College of Medical Engineering and Technology, Xinjiang Medical University, Urumqi, China"
+  - family-names: Qi
+    given-names: Canyang
+    orcid: "https://orcid.org/0009-0007-8062-222X"
+    affiliation: "College of Medical Engineering and Technology, Xinjiang Medical University, Urumqi, China"
+  - family-names: Li
+    given-names: Shuyi
+    affiliation: "College of Medical Engineering and Technology, Xinjiang Medical University, Urumqi, China"
+  - family-names: Aishan
+    given-names: Muladili
+    affiliation: "College of Medical Engineering and Technology, Xinjiang Medical University, Urumqi, China"
+  - family-names: Yu
+    given-names: Guanglei
+    orcid: "https://orcid.org/0000-0003-0956-9028"
+    affiliation: "College of Medical Engineering and Technology, Xinjiang Medical University, Urumqi, China"
+  - family-names: Bi
+    given-names: Xuehua
+    orcid: "https://orcid.org/0009-0004-4861-1588"
+    affiliation: "College of Medical Engineering and Technology; Institute of Medical Engineering Interdisciplinary Research, Xinjiang Medical University, Urumqi, China"
+# MIT covers the code; CC0-1.0 covers author-created data, model weights and figures.
+license:
+  - MIT
+  - CC0-1.0

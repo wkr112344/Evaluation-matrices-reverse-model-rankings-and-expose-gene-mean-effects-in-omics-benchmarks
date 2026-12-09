@@ -1,0 +1,17 @@
+CC0 1.0 Universal (CC0 1.0) Public Domain Dedication
+
+To the extent possible under law, Kairui Wei has waived all copyright and
+related or neighbouring rights to the author-created data and figures in this
+repository.
+
+Applies to: processed data, model weights, frozen prediction matrices, held-out
+scores, bootstrap summaries, figure source data, figures, and all supplementary
+tables in this repository.
+
+You can copy, modify, distribute and perform the work, even for commercial
+purposes, all without asking permission.
+
+Third-party raw data are not covered by this dedication and remain under their
+original terms; see DATA_SOURCES.md for provenance and source licenses.
+
+Full legal text: https://creativecommons.org/publicdomain/zero/1.0/legalcode
