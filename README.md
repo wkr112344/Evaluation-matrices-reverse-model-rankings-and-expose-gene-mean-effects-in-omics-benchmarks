@@ -1,11 +1,13 @@
-# Evaluation matrices reverse model rankings and expose gene-mean effects in omics benchmarks
+# Evaluation matrix dependence in omics prediction benchmarks: training–evaluation alignment, gene-mean effects and ranking stability
 
-Reproducibility package for the manuscript of the same title (GigaScience). This repository holds
+> The repository URL retains the earlier title slug; renaming it would break the citation in the manuscript.
+
+Reproducibility package for a manuscript now under review at PLOS Computational Biology (previously submitted to GigaScience). This repository holds
 the analysis and figure-build code, the frozen prediction and reference matrices, the numbered
 supplementary tables and the reproduction driver.
 
-> **Scope.** This repository is the reproducibility package only (manuscript ref. [25]). The G2CP
-> modelling framework described in the companion preprint (ref. [26]) is a separate project and
+> **Scope.** This repository is the reproducibility package only (manuscript ref. [44]). The G2CP
+> modelling framework described in the companion preprint (ref. [30]) is a separate project and
 > lives at <https://github.com/wkr112344/G2CP-virtual-cell/tree/master/platform>. Nothing from that platform
 > is needed here: the reported contrasts are re-derived from frozen predictions.
 >
@@ -99,6 +101,10 @@ the analysis-era numbering is preserved under `zenodo/supplementary/analysis_art
 mapped in `zenodo/supplementary/INDEX.md`. The earlier archive at 10.5281/zenodo.22720615
 covers the preceding study, not this one.
 
+### Tables added for the PLOS Computational Biology submission
+
+Tables S32–S37 and Fig 4 were added after the GigaScience submission. They are supplied in the S1 Data archive of the PLOS Computational Biology submission, together with the code (`code/plot_fig4.py`, `code/recheck.py`). They are post hoc analyses of recorded scores. This pinned snapshot keeps the original analysis set S1–S31 plus S17b/S17c and is unchanged.
+
 The original study's open resources: [GitHub](https://github.com/lynn-1998/UniPert-G2CP_reproduce) | [Zenodo](https://zenodo.org/records/20355906)
 
 ## Paths
@@ -121,14 +127,14 @@ variable is unset:
 
 ```bibtex
 @misc{wei2026evaluationmatrices,
-  title={Evaluation matrices reverse model rankings and expose gene-mean effects in omics benchmarks},
+  title={Evaluation matrix dependence in omics prediction benchmarks: training--evaluation alignment, gene-mean effects and ranking stability},
   author={Wei, Kairui and Wang, Yayu and Ren, Jiayi and Zhan, Lijing and Qi, Canyang and Li, Shuyi and Aishan, Muladili and Yu, Guanglei and Bi, Xuehua},
   year={2026},
   howpublished={Reproduction snapshot, tag gigascience-submission-20261209}
 }
 ```
 
-The companion modelling framework (ref. [26]) is cited separately:
+The companion modelling framework (ref. [30]) is cited separately:
 
 ```bibtex
 @article{wei2026g2cp,
