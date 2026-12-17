@@ -1,18 +1,7 @@
-"""Draw the new Fig 4 (reference disagreement / prediction-difference geometry).
-
-Inputs (all in ../fig_geom relative to this script's parent _rw_out):
-  figdata_A_C_records.csv, figdata_B_quartiles.csv,
-  figdata_D_heatmap_all.csv, figdata_E_F_cases.csv, figdata_E_F_case_vectors.csv
-Outputs: Fig4_geometry.pdf / .png / .tif in _rw_out.
-
-Style follows the new Fig 1 / Fig 3 (plot_fig4.py): DejaVu Sans 9 pt, bold
-left panel headings, palette 15658c / bb471d / 132938 / 647581, spines
-top/right off. Every number printed on the figure is asserted against the
-tables.
-
-Layout is explicit (positions in points on a 6.69 x 8.72 in canvas, PLOS max
-height 8.75 in): row 1 A / B, row 2 C / D, row 3 E / F.  The E/F case details
-sit above their axes (subtitle block) so that no text box covers the scatter.
+"""Replot Fig. 3 from the figure_data directory of Additional file 1.
+Run python plot_fig3_review.py --input /path/to/figure_data --out Fig3.pdf
+The original panel C class of 2,004 other records is split by sign.
+No change to underlying data or to the specified-crossover estimand in B and D.
 """
 from pathlib import Path
 import argparse
@@ -26,8 +15,8 @@ from matplotlib.colors import LinearSegmentedColormap
 from scipy.stats import gaussian_kde
 
 p = argparse.ArgumentParser()
-p.add_argument("--input", type=Path, default=Path(__file__).resolve().parents[1] / "fig_geom")
-p.add_argument("--out", type=Path, default=Path(__file__).resolve().parents[1] / "Fig4_geometry.pdf")
+p.add_argument("--input", type=Path, default=Path(__file__).resolve().parents[1] / "figure_data")
+p.add_argument("--out", type=Path, default=Path(__file__).resolve().parents[1] / "Fig3.pdf")
 a = p.parse_args()
 
 R = pd.read_csv(a.input / "figdata_A_C_records.csv")
@@ -191,15 +180,22 @@ for ax_ in (axb1, axb2):
     ax_.text(0.01, 0.790, "Holdout: Q1 − Q4 = " + f"{rh.q1_minus_q4_crossover:.3f} [{_iffmt(rh.q1_minus_q4_crossover_lo95)}, {rh.q1_minus_q4_crossover_hi95:.3f}]"
              if ax_ is axb1 else "Holdout: Q1 − Q4 = " + f"{rh.q1_minus_q4_interaction:.3f} [{_iffmt(rh.q1_minus_q4_interaction_lo95)}, {rh.q1_minus_q4_interaction_hi95:.3f}]",
              transform=ax_.transAxes, va="top", fontsize=6.9, color=ORANGE)
-axb1.set_title("B  Reversal rate and interaction", loc="left", fontweight="bold", fontsize=9.8, pad=10)
+axb1.set_title("B  Crossover rate and interaction", loc="left", fontweight="bold", fontsize=9.8, pad=10)
 
 # ================================================================ C
 ax = fig.add_axes([L1, fy(R2B), CW, fy(H2)])
 isx = R.specified_crossover.values
-ax.scatter(R.loc[~isx, "rho"], R.loc[~isx, "interaction"], s=5, color=ORANGE, alpha=.55, lw=0, zorder=2,
-           label="No crossover (n = 2,012)")
+opp = (R.D_beta2020 < 0) & (R.D_dcic2021 > 0)
+neither = ~(isx | opp)
+assert np.array_equal(isx, (R.D_beta2020 > 0) & (R.D_dcic2021 < 0))
+assert opp.sum()==8 and neither.sum()==2004 and (R.loc[opp,"interaction"]<=0).all()
+ax.scatter(R.loc[neither, "rho"], R.loc[neither, "interaction"], s=5, color=ORANGE, alpha=.55, lw=0, zorder=2,
+           label="No crossover (n = 2,004)")
 ax.scatter(R.loc[isx, "rho"], R.loc[isx, "interaction"], s=4, color=BLUE, alpha=.14, lw=0, zorder=1,
            label="Specified crossover (n = 9,263)")
+ax.scatter(R.loc[opp, "rho"], R.loc[opp, "interaction"],s=11,marker='D',
+           facecolor="#007969",edgecolor="white",lw=0.35,zorder=4,
+           label="Opposite crossover (n = 8)")
 ax.axhline(0, color=INK, lw=.8, ls=(0, (3, 2.5)), zorder=1.5)
 for lab, row in [("E", E), ("F", F)]:
     ax.scatter([row.rho], [row.interaction], s=42, facecolor="white", edgecolor=INK, lw=1.0, zorder=6)
@@ -208,10 +204,8 @@ for lab, row in [("E", E), ("F", F)]:
                 path_effects=[pe.withStroke(linewidth=2.8, foreground="white")])
 ax.set(xlim=(0.04, 0.94), ylim=(-0.20, 1.09), xlabel="Reference agreement ρ",
        ylabel="Interaction I = (BB − BD) − (DB − DD)")
-ax.text(0.012, 0.018, "I ≤ 0: 80 records, no crossover", transform=ax.transAxes, ha="left", va="bottom",
-        fontsize=7.4, color=GREY, bbox=dict(facecolor="white", edgecolor="none", alpha=.85, pad=.8), zorder=7)
 ax.legend(loc="upper right", frameon=True, facecolor="white", edgecolor="none", framealpha=1,
-          markerscale=1.6, handletextpad=.2, borderpad=.3)
+          markerscale=1.3, handletextpad=.2, borderpad=.2, fontsize=7.1, labelspacing=.25)
 panel(ax, "C", "Interaction vs agreement")
 
 # ================================================================ D
@@ -282,5 +276,5 @@ for k, (row, letter, col, head, lines) in enumerate([
     assert ax.get_ylim()[1] == 0.165 and ax.get_ylim()[0] == -0.215
 
 fig.savefig(a.out, dpi=350)
-fig.savefig(a.out.with_suffix(".png"), dpi=300)
+fig.savefig(a.out.with_suffix(".tif"), dpi=300, pil_kwargs={"compression":"tiff_lzw"})
 print("wrote", a.out)

@@ -31,7 +31,7 @@ The analysis reads tables S20, S30 and S31, the S23 signature membership file an
 
 ## Interpretation
 
-The analysis does not repeat model training or reconstruct raw profiles. The G2CP holdout tests exclusion during adaptation only. The S31 scores and the XPert–TranSiGen S26 comparison belong to separate scoring analyses. The reported uncertainty for the new contrasts is conditional on the fitted predictors, observed cells and underlying reference products. The annotations in Fig 3 describe model rankings on a fixed record set. They do not measure biological validity.
+The analysis does not repeat model training or reconstruct raw profiles. The G2CP holdout tests exclusion during adaptation only. The S31 scores and the XPert–TranSiGen S26 comparison belong to separate scoring analyses. The reported uncertainty for the new contrasts is conditional on the fitted predictors, observed cells and underlying reference products. The annotations in Fig. 1D describe model rankings on a fixed record set. They do not measure biological validity.
 
 ## Provenance
 
@@ -39,4 +39,4 @@ The post hoc code, table summaries, documentation and figure data were prepared 
 
 ## Earlier snapshot
 
-The [original analysis repository](https://github.com/wkr112344/Evaluation-matrices-reverse-model-rankings-and-expose-gene-mean-effects-in-omics-benchmarks) identifies the data and code for the earlier study version with tag `gigascience-submission-20261209`. The snapshot retains its earlier manuscript title and numbering. Figure and table numbers differ from that snapshot. Use this archive and the manuscript for the current numbering. Tables S32–S55 are supplied with this version. The two-model endpoint comparison is Table A and the DepMap network comparison Table B in Additional file 2.
+The [original analysis repository](https://github.com/wkr112344/Evaluation-matrices-reverse-model-rankings-and-expose-gene-mean-effects-in-omics-benchmarks) identifies the data and code for the earlier study version with tag `gigascience-submission-20261209`. The snapshot retains its earlier manuscript title and numbering. Figure and table numbers differ from that snapshot. Use this archive and the manuscript for the current numbering. Tables S32–S56 are supplied with this version. The two-model endpoint comparison is Table A and the DepMap network comparison Table B in Additional file 2.

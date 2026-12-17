@@ -200,7 +200,7 @@ Crossover rate and median interaction by quartile of ρ (cut points 0.343, 0.406
 
 ## Table S42
 
-Seven-model pairs: record-level crossover rate by the same quartiles of ρ, with crossed bootstrap intervals for each quartile and for Q1 − Q4.
+Seven-model pairs: record-level rate of the specified crossover by the same quartiles of ρ. Each pair is oriented so that the model leading overall against beta2020 comes first, and a record counts when that model scores higher against beta2020 and lower against dcic2021; the opposite direction is not counted. Intervals are marginal 95% percentile intervals from the crossed bootstrap for each quartile and for Q1 − Q4, not simultaneous intervals.
 
 ## Tables S43–S47
 
