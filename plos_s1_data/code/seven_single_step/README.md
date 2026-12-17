@@ -1,5 +1,0 @@
-# Single-step reconstruction for the seven published predictors (tables S48, S49)
-
-Inputs: the benchmark prediction archive `benchmark_predictions.zip` [31] (BENCH_PRED_ZIP), the study repository `zenodo/source_data` (REPO_SOURCE_DATA) and the outputs of code/single_step/ (SINGLE_STEP_OUT: eval_signatures.csv, sig_beta2020_modz_978.npy, sig_dcic2021_cd_978.npy, Y_gse92742_11275x978.npy). Outputs go to SEVEN_SS_OUT.
-
-Order: extract.py (reads the Full-condition predictions of the five test folds, keeps for each model the run that reproduces table S31; TranSiGen uses a different seed per fold, XPert seed 1729) → seven_simul.py (S48, S48b; simultaneous 95% intervals as in S34, 20,000 paired drug resamples, critical value over 84 contrasts) → seven_sweep.py (S49, S49b; MODZ→CD mixture, 2,000 drug resamples, seed 20261216). → target_strata.py (S50; records stratified by r(target, MODZ) − r(target, CD), run after extract.py). → shared_response.py (S51, S51b–S51d; also needs REPO_SOURCE_DATA) → signature_search.py (S52, S52b).
