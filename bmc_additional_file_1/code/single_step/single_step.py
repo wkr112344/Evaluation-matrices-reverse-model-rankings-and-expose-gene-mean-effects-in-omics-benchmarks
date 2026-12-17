@@ -1,9 +1,11 @@
+# Crossed bootstrap keeps drug multiplicity (crossed.py). Run all through run_review.py.
 """Single-step interventions on the LINCS reference, holding the evaluated pairs, signatures and frozen predictions fixed.
 Each arm changes exactly one processing step relative to the beta2020 baseline (MODZ, all signatures, plain mean)."""
 import os
 import numpy as np, pandas as pd, time
 from pathlib import Path
-O=Path(os.environ.get("SINGLE_STEP_OUT","single_step_out")); O.mkdir(exist_ok=True); S=Path(os.environ["REPO_SOURCE_DATA"])
+from crossed import draws, drug_average
+O=Path(os.environ["SINGLE_STEP_OUT"]); S=Path(os.environ["REPO_SOURCE_DATA"])
 rng=np.random.default_rng(20261216); NB=2000
 M=pd.read_csv(O/"eval_signatures.csv"); Xb=np.load(O/"sig_beta2020_modz_978.npy").astype(float); Xd=np.load(O/"sig_dcic2021_cd_978.npy").astype(float)
 def unit(X):
@@ -19,7 +21,7 @@ tm=M.pert_time.astype(str).str.split().str[0]; dz=pd.to_numeric(M.pert_dose,erro
 def ref(X,keep,w=None):
     w=np.ones(len(M)) if w is None else w; g=M.row.values[keep]; acc=np.zeros((11275,978)); np.add.at(acc,g,X[keep]*w[keep,None]); n=np.bincount(g,weights=w[keep],minlength=11275); return acc/np.where(n>0,n,1)[:,None],n>0
 uz=lambda X:X/np.linalg.norm(X,axis=1,keepdims=True)
-ALL=np.ones(len(M),bool); T24=(tm=="24").values; D10=(dz==10).values; ns=M.nsample.astype(float).values
+ALL=np.ones(len(M),bool); T24=(pd.to_numeric(tm,errors="raise")==24).values; D10=(dz==10).values; ns=M.nsample.astype(float).values
 arms={"A0 beta2020 baseline (MODZ, all signatures, mean)":(Xb,ALL,None),
  "A1 signature statistic MODZ->CD (only change)":(Xd,ALL,None),
  "A2 time filter: 24 h signatures only":(Xb,T24,None),
@@ -43,19 +45,17 @@ def drugmean(v,d,w=None):
 out=[];
 for setname,mask in [("common",common),("24h_10uM",c624)]:
     d=dr[mask]; c=ce[mask]; dcode=pd.factorize(d)[0]; ccode=pd.factorize(c)[0]; nd,nc=dcode.max()+1,ccode.max()+1
-    W=[np.bincount(rng.integers(0,nd,nd),minlength=nd)[dcode]*np.bincount(rng.integers(0,nc,nc),minlength=nc)[ccode] for _ in range(NB)]
+    W=list(draws(rng,dcode,ccode,NB))
     base=None
     for k,(Y,_) in R.items():
         if setname=="24h_10uM" and not k.startswith("A6"): continue
         if setname=="common" and k.startswith("A6"): continue
         sb,sd=scores(Y,mask); D=sb-sd
-        boot=[]; 
-        for w in W:
-            w=w.astype(float); keep=w>0; boot.append(drugmean(D[keep],d[keep],w[keep]).mean())
+        boot=[drug_average(D,dcode,w) for w in W]
         dm=drugmean(D,d); 
         rec=dict(record_set=setname,arm=k,n_pairs=int(mask.sum()),n_drugs=len(dm),score_beta_trained=drugmean(sb,d).mean(),score_dcic_trained=drugmean(sd,d).mean(),
              lead_beta_minus_dcic=dm.mean(),lead_lo95=np.percentile(boot,2.5),lead_hi95=np.percentile(boot,97.5),drugs_with_beta_lead=float((dm>0).mean()))
         out.append(rec); print({kk:(round(v,4) if isinstance(v,float) else v) for kk,v in rec.items()},flush=True)
-pd.DataFrame(out).round(6).to_csv(O/"single_step_arms.csv",index=False,lineterminator="\r\n")
-np.save(O/"_common_mask.npy",common); np.save(O/"_c624_mask.npy",c624)
+pd.DataFrame(out).round(6).to_csv(Path(os.environ["REVIEW_OUT"])/"single_step_arms.csv",index=False,lineterminator="\r\n")
+np.save(Path(os.environ["REVIEW_OUT"])/"_common_mask.npy",common); np.save(Path(os.environ["REVIEW_OUT"])/"_c624_mask.npy",c624)
 

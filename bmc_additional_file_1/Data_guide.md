@@ -2,7 +2,7 @@
 
 Reference signature construction reverses model rankings in a LINCS perturbation prediction benchmark
 
-The archive contains 56 numbered tables in 72 files in csv/ and 17 record-level or audit files in detail/. See Table_notes.md for what each table measures. The additional tables (S32–S56) use the original scores or public source files as inputs.
+The archive contains 56 numbered tables in 73 files in csv/ and 17 record-level or audit files in detail/. See Table_notes.md for what each table measures. The additional tables (S32–S56) use the original scores or public source files as inputs.
 
 ## Reading conventions
 
@@ -17,7 +17,7 @@ The archive contains 56 numbered tables in 72 files in csv/ and 17 record-level 
 
 ## Detail-file crosswalk
 
-The numeric prefix in a detail filename identifies the numbered table or figure the file supports; a trailing letter (`S17b`, `S19c`, `S23b`) marks a second or further file for the same parent. Table S21 is the LINCS crossed-bootstrap summary.
+The numeric prefix in a detail filename identifies the numbered table or figure the file supports; a trailing letter (`S17b`, `S19c`, `S23b`) marks a second or further file for the same parent. Table S21 is the LINCS crossed-bootstrap summary. Intervals in S43, S44, S44b, S45 and S45b come from 2,000 crossed drug and cell-line bootstrap draws in which a drug drawn k times counts k times: each drug is averaged over its sampled cell lines, and the statistic is the mean over all drawn copies of drugs with at least one sampled cell line (code/single_step/crossed.py). Table S21 uses the same estimator; S40–S42, S46 and S46b weight records by the product of the drug and cell-line counts.
 
 | File | Analysis | Data rows |
 | --- | --- | ---: |
@@ -57,6 +57,7 @@ The numeric prefix in a detail filename identifies the numbered table or figure 
 | `csv/Supplementary Material - S34_paired_contrasts.csv` | Table S34 | 21 |
 | `csv/Supplementary Material - S35_omission_checks.csv` | Table S35 | 36 |
 | `csv/Supplementary Material - S36_record_restrictions.csv` | Table S36 | 28 |
+| `csv/Supplementary Material - S36b_record_restriction_contrasts.csv` | Table S36 companion | 63 |
 | `csv/Supplementary Material - S37_s26_s31_overlap_check.csv` | Table S37 | 214 |
 | `csv/Supplementary Material - S38_g2cp_holdout_drug_classes.csv` | Table S38 | 192 |
 | `csv/Supplementary Material - S39_seven_model_pair_classes.csv` | Table S39 | 21 |
@@ -322,11 +323,15 @@ One row per test record shared with the aligned evaluation matrices, for the sev
 
 `subset`, `n_records_per_model`, `n_drugs`, `model`, `beta2020`, `dcic2021`, `rank_beta2020`, `rank_dcic2021`.
 
+**csv/Supplementary Material - S36b_record_restriction_contrasts.csv**
+
+`subset`, `n_records_per_model`, `n_drugs`, `critical_value`, `beta2020_leader`, `comparator`, `beta2020_difference`, `beta2020_lo95`, `beta2020_hi95`, `dcic2021_difference`, `dcic2021_lo95`, `dcic2021_hi95`, `point_order_reversed`, `evidence_class`. Subsets are exclude_NPC, exclude_S26_drugs and exclude_NPC_and_S26_drugs; 21 pairs each.
+
 **csv/Supplementary Material - S37_s26_s31_overlap_check.csv**
 
 `model`, `cell`, `drug`, `fold`, `sample_id`, `S31_csv_line`, `S26_unfiltered_csv_line`, `pearson_beta2020`, `r_modz`, `abs_beta_gap`, `pearson_dcic2021`, `r_cd`, `abs_dcic_gap`.
 
-214 key-matched rows (61 drugs, 19 cell lines; XPert and TranSiGen). `S31_csv_line` / `S26_unfiltered_csv_line` are source line numbers in S31 and in the S26 per-row file. `abs_beta_gap` = |`r_modz` − `pearson_beta2020`| (median 0.118, max 0.683); `abs_dcic_gap` = |`r_cd` − `pearson_dcic2021`| (median 0.060, max 0.735). Reference vectors are identical on both sides for every overlapping pair. S26 has no sample identifier, so rows were joined on model, fold, cell line and drug; two of the 212 S31 records matched two S26 rows each, which gives 214 rows, and for these two the S26 sample is not identified.
+214 key-matched rows (61 drugs, 19 cell lines; XPert and TranSiGen). `S31_csv_line` / `S26_unfiltered_csv_line` are source line numbers in S31 and in the S26 per-row file. `abs_beta_gap` = |`r_modz` − `pearson_beta2020`| (median 0.118, max 0.683); `abs_dcic_gap` = |`r_cd` − `pearson_dcic2021`| (median 0.060, max 0.735). Reference vectors are identical on both sides for every overlapping pair. S26 has no sample identifier, so rows were joined on the four keys model, fold, cell line and drug; two of the 212 S31 records matched two S26 rows each, which gives 214 rows, and for these two the S26 sample is not identified.
 
 **csv/Supplementary Material - S38_g2cp_holdout_drug_classes.csv**
 

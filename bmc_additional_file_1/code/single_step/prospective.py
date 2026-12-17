@@ -1,3 +1,4 @@
+# Crossed bootstrap keeps drug multiplicity (crossed.py). Run all through run_review.py.
 """Prospective test on references not used to define anything.
 Pre-stated predictions (from the single-step result: the statistic, not the release, drives the reversal):
  P1 beta2020 -> GSE92742 (same MODZ statistic, 2017 release): G2CP lead keeps its sign.
@@ -6,7 +7,8 @@ Pre-stated predictions (from the single-step result: the statistic, not the rele
 import os
 import json, numpy as np, pandas as pd, h5py
 from pathlib import Path
-O=Path(os.environ.get("SINGLE_STEP_OUT","single_step_out")); O.mkdir(exist_ok=True); S=Path(os.environ["REPO_SOURCE_DATA"]); S1=Path(__file__).resolve().parents[2]/"csv"
+from crossed import draws, drug_average
+O=Path(os.environ["SINGLE_STEP_OUT"]); S=Path(os.environ["REPO_SOURCE_DATA"]); S1=Path(os.environ["AF1_ROOT"])/"csv"
 H=os.environ["SDST_H5AD"]
 rng=np.random.default_rng(20261216); NB=2000
 unit=lambda X:(lambda Z:Z/np.linalg.norm(Z,axis=1,keepdims=True))(X-X.mean(1,keepdims=True))
@@ -37,15 +39,15 @@ s30=pd.read_csv(next(S1.glob("* - S30_*.csv"))); ho=set(s30.loc[s30.stratum=="ad
 rows=[]; per={}
 for setname,mask in [("all pairs",np.ones(11275,bool)),("SDST-covered pairs",cover)]:
     d=idx.drug.values[mask]; dc=pd.factorize(d)[0]; cc=pd.factorize(idx.cell.values[mask])[0]; nd,nc=dc.max()+1,cc.max()+1
-    W=[(np.bincount(rng.integers(0,nd,nd),minlength=nd)[dc]*np.bincount(rng.integers(0,nc,nc),minlength=nc)[cc]).astype(float) for _ in range(NB)]
+    W=list(draws(rng,dc,cc,NB))
     for nm,Y in refs.items():
         if np.isnan(Y[mask]).any(): continue
         r=unit(Y[mask].astype(float)); D=((pb[mask]-pdc[mask])*r).sum(1)
         dm=lambda w:(lambda g:(g.v/g.w)[g.w>0])(pd.DataFrame({"d":d,"v":D*w,"w":w}).groupby("d").sum())
-        p=dm(np.ones(len(D))); bt=[dm(w).mean() for w in W]; per[(setname,nm)]=p
+        p=dm(np.ones(len(D))); bt=[drug_average(D,dc,w) for w in W]; per[(setname,nm)]=p
         rows.append(dict(record_set=setname,reference=nm,n_pairs=int(mask.sum()),n_drugs=len(p),lead=p.mean(),lo95=np.percentile(bt,2.5),hi95=np.percentile(bt,97.5),frac_drugs_beta_lead=(p>0).mean()))
         print(rows[-1],flush=True)
-pd.DataFrame(rows).round(6).to_csv(O/"prospective_leads.csv",index=False,lineterminator="\r\n")
+pd.DataFrame(rows).round(6).to_csv(Path(os.environ["REVIEW_OUT"])/"prospective_leads.csv",index=False,lineterminator="\r\n")
 # P2: rule evaluation at drug level on SDST-covered pairs
 for setname in ["SDST-covered pairs","all pairs"]:
     b=per[(setname,"beta2020 (MODZ, 2020)")]; c=per[(setname,"dcic2021 (CD)")]

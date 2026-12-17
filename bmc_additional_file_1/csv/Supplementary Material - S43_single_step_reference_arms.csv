@@ -1,14 +1,14 @@
 record_set,arm,n_pairs,n_drugs,score_beta_trained,score_dcic_trained,lead_beta_minus_dcic,lead_lo95,lead_hi95,drugs_with_beta_lead
-all_readable,A0 raw MODZ mean,11236,2037,0.368124,0.170785,0.197339,0.190033,0.210747,0.987236
-all_readable,A1 raw CD mean (only change),11236,2037,0.072373,0.153265,-0.080892,-0.089249,-0.065903,0.066274
-adaptation_holdout,A0 raw MODZ mean,1027,192,0.360359,0.160406,0.199953,0.188294,0.222875,0.994792
-adaptation_holdout,A1 raw CD mean (only change),1027,192,0.07566,0.120822,-0.045162,-0.05742,-0.025555,0.166667
-common,"A0 beta2020 baseline (MODZ, all signatures, mean)",4199,692,0.459034,0.227057,0.231977,0.221918,0.244682,0.998555
-common,A1 signature statistic MODZ->CD (only change),4199,692,0.112345,0.210936,-0.098591,-0.107065,-0.08701,0.015896
-common,A2 time filter: 24 h signatures only,4199,692,0.392056,0.196642,0.195413,0.185441,0.209066,0.988439
-common,A3 dose filter: 10 uM signatures only,4199,692,0.42973,0.216764,0.212966,0.202808,0.226025,0.995665
-common,A4 per-signature unit scaling before mean,4199,692,0.45449,0.230091,0.224399,0.214508,0.237296,0.99711
-common,A5 replicate-count weighting (nsample),4199,692,0.461436,0.229362,0.232074,0.222018,0.244549,0.99711
-common,A7 release: GSE92742 MODZ (earlier release),4199,692,0.448203,0.227465,0.220738,0.210507,0.232374,0.998555
-24h_10uM,"A6 MODZ->CD within 24 h, 10 uM signatures",4168,691,0.084551,0.152207,-0.067657,-0.073476,-0.0601,0.047757
-24h_10uM,"A6b beta2020 within 24 h, 10 uM signatures",4168,691,0.360227,0.18652,0.173707,0.162167,0.188332,0.978292
+all_readable,A0 raw MODZ mean,11236,2037,0.368124,0.170785,0.197339,0.189357,0.210629,0.987236
+all_readable,A1 raw CD mean (only change),11236,2037,0.072373,0.153265,-0.080892,-0.089571,-0.065608,0.066274
+adaptation_holdout,A0 raw MODZ mean,1027,192,0.360359,0.160406,0.199953,0.185717,0.224559,0.994792
+adaptation_holdout,A1 raw CD mean (only change),1027,192,0.07566,0.120822,-0.045162,-0.059446,-0.024906,0.166667
+common,"A0 beta2020 baseline (MODZ, all signatures, mean)",4199,692,0.459034,0.227057,0.231977,0.22073,0.246124,0.998555
+common,A1 signature statistic MODZ->CD (only change),4199,692,0.112345,0.210936,-0.098591,-0.107595,-0.086928,0.015896
+common,A2 time filter: 24 h signatures only,4199,692,0.392056,0.196642,0.195413,0.184348,0.21061,0.988439
+common,A3 dose filter: 10 uM signatures only,4199,692,0.42973,0.216764,0.212966,0.201984,0.227149,0.995665
+common,A4 per-signature unit scaling before mean,4199,692,0.45449,0.230091,0.224399,0.213484,0.23865,0.99711
+common,A5 replicate-count weighting (nsample),4199,692,0.461436,0.229362,0.232074,0.220611,0.245866,0.99711
+common,A7 release: GSE92742 MODZ (earlier release),4199,692,0.448203,0.227465,0.220738,0.209953,0.233485,0.998555
+24h_10uM,"A6 MODZ->CD within 24 h, 10 uM signatures",4168,691,0.084551,0.152207,-0.067657,-0.074079,-0.059983,0.047757
+24h_10uM,"A6b beta2020 within 24 h, 10 uM signatures",4168,691,0.360227,0.18652,0.173707,0.161826,0.189352,0.978292
