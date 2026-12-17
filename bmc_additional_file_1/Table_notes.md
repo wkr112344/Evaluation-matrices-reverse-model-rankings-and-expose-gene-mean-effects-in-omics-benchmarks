@@ -204,7 +204,7 @@ Seven-model pairs: record-level rate of the specified crossover by the same quar
 
 ## Tables S43–S47
 
-Single-step reconstruction of the LINCS reference. For each evaluation pair the same signature identifiers were read from the beta2020 MODZ matrix and the dcic2021 CD matrix and averaged; plain MODZ means reproduce the published beta2020 scores and CD means the dcic2021 scores. S43 changes one step per arm; S44 mixes unit MODZ and CD signatures; S45 compares a change of release (GSE92742 MODZ) with a change of method; S46 compares them at matched ρ by reweighting; S47 compares the S39 classes with the benchmark's stored correlations. 39 pairs are excluded because one block of the CD file was unreadable. Exploratory and post hoc; seed 20261216, 2,000 crossed bootstrap draws.
+Single-step reconstruction of the LINCS reference. For each evaluation pair the same signature identifiers were read from the beta2020 MODZ matrix and the dcic2021 CD matrix and averaged; plain MODZ means reproduce the published beta2020 scores and CD means the dcic2021 scores. S43 changes one step per arm; S44 mixes unit MODZ and CD signatures; S45 compares a change of release (GSE92742 MODZ) with a change of method; S46 compares them at matched ρ by reweighting; S47 compares the S39 classes with the benchmark's stored correlations for the full SDST test folds (78,453 records across five folds), averaged across training seeds within folds (including all three XPert seeds) and then weighted equally across folds; using only XPert seed 1729 leaves all 21 directions unchanged. 39 pairs are excluded because one block of the CD file was unreadable. Exploratory and post hoc; seed 20261216, 2,000 crossed bootstrap draws.
 
 ## Tables S48–S49
 
