@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-title: "Evaluation matrix dependence in omics prediction benchmarks: training–evaluation alignment, gene-mean effects and ranking stability"
+title: "Changing only how reference signatures are constructed reverses model rankings in perturbation prediction"
 message: "If you use this code or data, please cite the article and this snapshot. The manuscript is under review at PLOS Computational Biology; tables S32-S37 added for that submission are supplied in its S1 Data archive."
 type: software
 version: "1.0.1"
