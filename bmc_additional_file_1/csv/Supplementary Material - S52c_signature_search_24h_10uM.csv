@@ -1,0 +1,27 @@
+part,arm,records,drugs,benchmark_reference,search_library,benchmark_first_choice,task_best,spearman,spearman_lo95,spearman_hi95,task_loss_of_first_choice,loss_lo95,loss_hi95,model,corr_MODZ,corr_CD,corr_MODZ without shared,top5_MODZ,top5_CD,cells
+choice,all signatures,3462,682,MODZ,MODZ,MultiDCP,TranSiGen,0.357143,-0.071429,0.5,0.055691,0.037077,0.073854,,,,,,,
+choice,all signatures,3462,682,MODZ,CD,MultiDCP,TranSiGen,0.214286,-0.035714,0.608036,0.078409,0.059668,0.09666,,,,,,,
+choice,all signatures,3462,682,CD,MODZ,TranSiGen,TranSiGen,0.75,0.178571,0.857143,0.0,0.0,0.061205,,,,,,,
+choice,all signatures,3462,682,CD,CD,TranSiGen,TranSiGen,0.928571,0.642857,1.0,0.0,0.0,0.040045,,,,,,,
+choice,all signatures,3462,682,MODZ without shared,MODZ,TranSiGen,TranSiGen,0.785714,0.321429,0.785714,0.0,0.0,0.013877,,,,,,,
+choice,all signatures,3462,682,MODZ without shared,CD,TranSiGen,TranSiGen,0.857143,0.571429,0.964286,0.0,0.0,0.007579,,,,,,,
+choice,24 h and 10 uM only,3462,682,MODZ,MODZ,MultiDCP,TranSiGen,0.107143,0.0,0.428571,0.073768,0.057107,0.090143,,,,,,,
+choice,24 h and 10 uM only,3462,682,MODZ,CD,MultiDCP,TranSiGen,0.142857,-0.035714,0.607143,0.074331,0.056466,0.092996,,,,,,,
+choice,24 h and 10 uM only,3462,682,CD,MODZ,CIGER,TranSiGen,0.607143,0.5,0.892857,0.04892,0.0,0.05948,,,,,,,
+choice,24 h and 10 uM only,3462,682,CD,CD,CIGER,TranSiGen,0.785714,0.642857,0.964286,0.03727,0.0,0.046901,,,,,,,
+choice,24 h and 10 uM only,3462,682,MODZ without shared,MODZ,TranSiGen,TranSiGen,0.678571,0.571429,0.892857,0.0,0.0,0.001942,,,,,,,
+choice,24 h and 10 uM only,3462,682,MODZ without shared,CD,TranSiGen,TranSiGen,0.75,0.571429,0.964286,0.0,0.0,4e-06,,,,,,,
+models,all signatures,3462,682,,,,,,,,,,,CIGER,0.036518,0.015321,0.031844,0.091942,0.100661,12.0
+models,all signatures,3462,682,,,,,,,,,,,DeepCE,0.041439,-0.001321,0.033166,0.105209,0.071468,12.0
+models,all signatures,3462,682,,,,,,,,,,,MultiDCP,0.089751,-0.009054,0.024459,0.091209,0.06038,12.0
+models,all signatures,3462,682,,,,,,,,,,,PRnet,0.021017,-8.2e-05,0.017461,0.12509,0.067431,12.0
+models,all signatures,3462,682,,,,,,,,,,,PertDiT,0.006399,-0.002217,0.007551,0.086332,0.062449,12.0
+models,all signatures,3462,682,,,,,,,,,,,TranSiGen,0.053682,0.017582,0.041065,0.1469,0.138789,12.0
+models,all signatures,3462,682,,,,,,,,,,,XPert,0.041738,0.013875,0.03552,0.126303,0.122138,12.0
+models,24 h and 10 uM only,3462,682,,,,,,,,,,,CIGER,0.042686,0.017339,0.034704,0.104949,0.102431,12.0
+models,24 h and 10 uM only,3462,682,,,,,,,,,,,DeepCE,0.039221,0.000841,0.031695,0.117249,0.076425,12.0
+models,24 h and 10 uM only,3462,682,,,,,,,,,,,MultiDCP,0.071768,-0.003785,0.021678,0.080101,0.06537,12.0
+models,24 h and 10 uM only,3462,682,,,,,,,,,,,PRnet,0.021154,0.000282,0.017836,0.120244,0.073963,12.0
+models,24 h and 10 uM only,3462,682,,,,,,,,,,,PertDiT,0.008327,-0.001452,0.00829,0.083743,0.077442,12.0
+models,24 h and 10 uM only,3462,682,,,,,,,,,,,TranSiGen,0.054406,0.017264,0.043,0.153869,0.139701,12.0
+models,24 h and 10 uM only,3462,682,,,,,,,,,,,XPert,0.044034,0.013768,0.037601,0.140373,0.124282,12.0

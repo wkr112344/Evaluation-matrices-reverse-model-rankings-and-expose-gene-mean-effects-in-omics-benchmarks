@@ -2,7 +2,7 @@
 
 Reference signature construction reverses model rankings in a LINCS perturbation prediction benchmark
 
-The archive contains 55 numbered tables in 69 files in csv/ and 17 record-level or audit files in detail/. See Table_notes.md for what each table measures. The additional tables (S32–S55) use the original scores or public source files as inputs.
+The archive contains 56 numbered tables in 72 files in csv/ and 17 record-level or audit files in detail/. See Table_notes.md for what each table measures. The additional tables (S32–S56) use the original scores or public source files as inputs.
 
 ## Reading conventions
 
@@ -100,10 +100,13 @@ The numeric prefix in a detail filename identifies the numbered table or figure 
 | `csv/Supplementary Material - S51e_shared_response_gse92742.csv` | Table S51e | 6 |
 | `csv/Supplementary Material - S52_signature_search_choice.csv` | Table S52 | 6 |
 | `csv/Supplementary Material - S52b_signature_search_models.csv` | Table S52b | 7 |
+| `csv/Supplementary Material - S52c_signature_search_24h_10uM.csv` | Table S52c | 26 |
 | `csv/Supplementary Material - S53_sciplex3_construction_test.csv` | Table S53 | 72 |
 | `csv/Supplementary Material - S53b_sciplex3_exclude_all_doses.csv` | Table S53b | 96 |
 | `csv/Supplementary Material - S54_24h_10uM_restriction.csv` | Table S54 | 84 |
 | `csv/Supplementary Material - S51f_shared_response_exchange_gains.csv` | Table S51f | 21 |
+| `csv/Supplementary Material - S56a_cell_line_reversals.csv` | Table S56a | 264 |
+| `csv/Supplementary Material - S56b_score_gap_changes.csv` | Table S56b | 63 |
 | `csv/Supplementary Material - S55_matched_24h_10uM.csv` | Table S55 | 30 |
 | `detail/Supplementary Material - S43_signature_identifiers.csv` | Table S43 | 31,008 |
 | `detail/Supplementary Material - S45_gse92742_signature_identifiers.csv` | Table S45 | 19,916 |
@@ -353,10 +356,16 @@ One row per test record shared with the aligned evaluation matrices, for the sev
 
 **csv/Supplementary Material - S52b_signature_search_models.csv** Per model: benchmark correlation against MODZ, CD and MODZ without the shared response, and top-5% retrieval rate in the MODZ and CD libraries.
 
+**csv/Supplementary Material - S52c_signature_search_24h_10uM.csv** `part` (choice or models), `arm`, `records`, `drugs`; choice rows add the S52 columns; models rows add `model`, `corr_*`, `top5_*` and `cells`. Blank fields are inapplicable to that part.
+
+**csv/Supplementary Material - S56a_cell_line_reversals.csv** `part`, `cell`; MultiDCP_TranSiGen rows give `n_drugs`, `top_beta`, `top_dcic`, `top_beta_no_M`, `top_dcic_no_M`, `MT_beta`, `MT_dcic`, interval endpoints, `critical504`, `MT_point_flip`, `MT_supported_flip`; all_pairs rows give `A`, `B`, `beta_gap`, `dcic_gap`, interval endpoints and `supported_flip`.
+
+**csv/Supplementary Material - S56b_score_gap_changes.csv** `subset`, `records`, `drugs`, `A`, `B`, `with_MultiDCP`, `gap_beta`, `gap_dcic`, `point_flip`, `gap_change`, `lo95`, `hi95`, `critical63`, `change_supported`.
+
 **csv/Supplementary Material - S53_sciplex3_construction_test.csv** `subset` (all doses or 10 μM), `algorithm`, `comparison`, `cd_shrinkage`, `quantity` (shared_cos; SHARED and TRANSFER scores; their difference), `estimate`, `lo95`, `hi95`, `records`, `drugs`.
 
 S51 and S52 use 3,462 records in 12 cell lines with at least 20 records (seven models) and 11,158 G2CP pairs in 52 cell lines. S53 uses sci-Plex3 (GEO GSM4150378), 24 h, 970 landmark genes. All post hoc; 2,000 drug resamples, seed 20261216.
 
 ## Additional sensitivity analyses
 
-S48c reports the simultaneous interval families. S51e adds GSE92742 on the same records as S51. S51f gives bootstrap intervals for the exchange gains in S51b. S53b excludes all doses of the target compound when computing the shared response. S54 restricts the eligible records. S55 instead keeps all 3,569 reconstructed records and varies the signatures used for each reference. Filter S55 by part before analysis. The two summary rows give the classifications, seven ranks rows give model means and ranks, and 21 contrasts rows give signed pairwise differences with simultaneous intervals. Blank fields are inapplicable to that part.
+S48c reports the simultaneous interval families. S51e adds GSE92742 on the same records as S51. S51f gives bootstrap intervals for the exchange gains in S51b. S52c repeats the signature search with 24 h, 10 uM signatures only. S56a and S56b examine reversals by cell line and score-gap changes among the other six models. S53b excludes all doses of the target compound when computing the shared response. S54 restricts the eligible records. S55 instead keeps all 3,569 reconstructed records and varies the signatures used for each reference. Filter S55 by part before analysis. The two summary rows give the classifications, seven ranks rows give model means and ranks, and 21 contrasts rows give signed pairwise differences with simultaneous intervals. Blank fields are inapplicable to that part.

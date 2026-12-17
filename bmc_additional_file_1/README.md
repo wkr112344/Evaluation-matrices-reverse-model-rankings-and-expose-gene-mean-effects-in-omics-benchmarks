@@ -5,11 +5,11 @@ Reference signature construction reverses model rankings in a LINCS perturbation
 ## Contents
 
 - Data_guide.md lists the files, column names, row counts and abbreviations.
-- Table_notes.md describes the estimands for tables S1–S55.
-- csv/ contains tables S1–S31 as provided by the study team, followed by S32–S55 based on supplied scores and external source files.
+- Table_notes.md describes the estimands for tables S1–S56.
+- csv/ contains tables S1–S31 as provided by the study team, followed by S32–S56 based on supplied scores and external source files.
 - detail/ contains the 15 original companion tables and the signature lists for S43 and S45.
 - code/ includes analysis and figure scripts. The figure scripts retain earlier numbering. The commands below identify the current panels.
-- code/single_step/ rebuilds the LINCS references for S43–S47. code/seven_single_step/ uses the archived predictions for S48–S52, S54 and S55. code/sciplex3/ covers S53 and S53b. See the README in each directory for inputs and run order.
+- code/single_step/ rebuilds the LINCS references for S43–S47. code/seven_single_step/ uses the archived predictions for S48–S52c, S54 and S55, and the archived scores for S56a and S56b. code/sciplex3/ covers S53 and S53b. See the README in each directory for inputs and run order.
 - SHA256SUMS records the files as packaged.
 
 ## Reproduction

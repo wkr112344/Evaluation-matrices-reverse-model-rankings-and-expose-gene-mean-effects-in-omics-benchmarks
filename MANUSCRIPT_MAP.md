@@ -4,7 +4,7 @@ Manuscript: "Reference signature construction reverses model rankings in a LINCS
 
 | Manuscript item | Where in this repository |
 |---|---|
-| Additional file 1 (Tables S1-S55, record-level data, analysis code) | [`bmc_additional_file_1/`](bmc_additional_file_1/) - byte-identical to the submitted ZIP; verify with `SHA256SUMS` |
+| Additional file 1 (Tables S1-S56, record-level data, analysis code) | [`bmc_additional_file_1/`](bmc_additional_file_1/) - byte-identical to the submitted ZIP; verify with `SHA256SUMS` |
 | Additional file 4 (check of the seven models' prediction vectors) | [`bmc_additional_file_4/sevenmodel_vector_check_20261215/`](bmc_additional_file_4/sevenmodel_vector_check_20261215/) - run `python verify_sevenmodel_vectors.py` |
 | Additional files 2 and 3 (supplementary text and figures) | submitted with the manuscript only |
 | Frozen G2CP predictions and aligned LINCS reference matrices | [`zenodo/source_data/`](zenodo/source_data/) |

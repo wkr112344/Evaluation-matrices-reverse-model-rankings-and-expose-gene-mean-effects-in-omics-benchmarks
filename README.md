@@ -12,7 +12,7 @@ Reproducibility package for the manuscript submitted to BMC Genomics (Research a
 
 - **BMC Genomics submission (current):**
   - [`MANUSCRIPT_MAP.md`](MANUSCRIPT_MAP.md) - manuscript item to repository path
-  - [`bmc_additional_file_1/`](bmc_additional_file_1/) - Additional file 1: Tables S1-S55, record-level data and code, byte-identical to the submitted ZIP (`SHA256SUMS`)
+  - [`bmc_additional_file_1/`](bmc_additional_file_1/) - Additional file 1: Tables S1-S56, record-level data and code, byte-identical to the submitted ZIP (`SHA256SUMS`)
   - [`bmc_additional_file_4/`](bmc_additional_file_4/) - Additional file 4: verification of the seven models' prediction vectors
   - Additional files 2 and 3 (supplementary text and figures) are submitted with the manuscript only
 - **Original analysis package (earlier numbering S1-S31):** [`REPRODUCTION_MAP.md`](REPRODUCTION_MAP.md), [`zenodo/supplementary/INDEX.md`](zenodo/supplementary/INDEX.md), [`zenodo/source_data/`](zenodo/source_data/), [`zenodo/supplementary/`](zenodo/supplementary/), and [`github/analysis/`](github/analysis/).
@@ -31,7 +31,7 @@ The earlier GigaScience submission snapshot is kept as tag `gigascience-submissi
 
 ## What is in the repository
 
-- `bmc_additional_file_1/` - Additional file 1: Tables S1-S55, record-level data, figure data and analysis code for the BMC Genomics submission; `SHA256SUMS` lists hashes for every file
+- `bmc_additional_file_1/` - Additional file 1: Tables S1-S56, record-level data, figure data and analysis code for the BMC Genomics submission; `SHA256SUMS` lists hashes for every file
 - `bmc_additional_file_4/sevenmodel_vector_check_20261215/` - self-contained check of the seven models' prediction vectors; run `python verify_sevenmodel_vectors.py` inside that folder
 - `MANUSCRIPT_MAP.md` - mapping from each current manuscript item to its file in this repository
 - `zenodo/source_data/` - frozen G2CP prediction matrices (11,275 x 978) and aligned LINCS reference matrices
@@ -71,7 +71,7 @@ Checking convention: key numbers tolerate 5e-4, interval endpoints 1e-3. Compare
 ├── MANIFEST.csv  EXPECTED_OUTPUTS.json         # inventory / expected audit values
 ├── run_all.sh  requirements_freeze.txt         # reproduction driver / pinned environment
 ├── AI_USE_RECORD.md                            # AI-use statement
-├── bmc_additional_file_1/                      # Additional file 1 (S1-S55, data, code)
+├── bmc_additional_file_1/                      # Additional file 1 (S1-S56, data, code)
 ├── bmc_additional_file_4/                      # Additional file 4 (vector verification)
 ├── github/
 │   ├── analysis/                               # original analysis scripts
