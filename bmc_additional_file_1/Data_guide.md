@@ -2,7 +2,7 @@
 
 Reference signature construction reverses model rankings in a LINCS perturbation prediction benchmark
 
-The archive contains 55 numbered tables in 68 files in csv/ and 17 record-level or audit files in detail/. See Table_notes.md for what each table measures. The additional tables (S32–S55) use the original scores or public source files as inputs.
+The archive contains 55 numbered tables in 69 files in csv/ and 17 record-level or audit files in detail/. See Table_notes.md for what each table measures. The additional tables (S32–S55) use the original scores or public source files as inputs.
 
 ## Reading conventions
 
@@ -103,6 +103,7 @@ The numeric prefix in a detail filename identifies the numbered table or figure 
 | `csv/Supplementary Material - S53_sciplex3_construction_test.csv` | Table S53 | 72 |
 | `csv/Supplementary Material - S53b_sciplex3_exclude_all_doses.csv` | Table S53b | 96 |
 | `csv/Supplementary Material - S54_24h_10uM_restriction.csv` | Table S54 | 84 |
+| `csv/Supplementary Material - S51f_shared_response_exchange_gains.csv` | Table S51f | 21 |
 | `csv/Supplementary Material - S55_matched_24h_10uM.csv` | Table S55 | 30 |
 | `detail/Supplementary Material - S43_signature_identifiers.csv` | Table S43 | 31,008 |
 | `detail/Supplementary Material - S45_gse92742_signature_identifiers.csv` | Table S45 | 19,916 |
@@ -346,6 +347,8 @@ One row per test record shared with the aligned evaluation matrices, for the sev
 
 **csv/Supplementary Material - S51d_shared_response_g2cp_lead.csv** `arm`, `lead`, `lo95`, `hi95`. Lead of the beta-adapted over the dcic-adapted G2CP version.
 
+**csv/Supplementary Material - S51f_shared_response_exchange_gains.csv** `part`, `residual`, `model`, `gain`, `lo95`, `hi95`. Exchange gains of the seven models with drug-bootstrap intervals, and summary statistics (part = summary; `gain` holds the value).
+
 **csv/Supplementary Material - S52_signature_search_choice.csv** `benchmark_reference`, `search_library`, `benchmark_first_choice`, `task_best`, `spearman` with `spearman_lo95`/`spearman_hi95`, `task_loss_of_first_choice` with `loss_lo95`/`loss_hi95`, `p_first_choice_is_task_worst`.
 
 **csv/Supplementary Material - S52b_signature_search_models.csv** Per model: benchmark correlation against MODZ, CD and MODZ without the shared response, and top-5% retrieval rate in the MODZ and CD libraries.
@@ -356,4 +359,4 @@ S51 and S52 use 3,462 records in 12 cell lines with at least 20 records (seven m
 
 ## Additional sensitivity analyses
 
-S48c reports the simultaneous interval families. S51e adds GSE92742 on the same records as S51. S53b excludes all doses of the target compound when computing the shared response. S54 restricts the eligible records. S55 instead keeps all 3,569 reconstructed records and varies the signatures used for each reference. Filter S55 by part before analysis. The two summary rows give the classifications, seven ranks rows give model means and ranks, and 21 contrasts rows give signed pairwise differences with simultaneous intervals. Blank fields are inapplicable to that part.
+S48c reports the simultaneous interval families. S51e adds GSE92742 on the same records as S51. S51f gives bootstrap intervals for the exchange gains in S51b. S53b excludes all doses of the target compound when computing the shared response. S54 restricts the eligible records. S55 instead keeps all 3,569 reconstructed records and varies the signatures used for each reference. Filter S55 by part before analysis. The two summary rows give the classifications, seven ranks rows give model means and ranks, and 21 contrasts rows give signed pairwise differences with simultaneous intervals. Blank fields are inapplicable to that part.

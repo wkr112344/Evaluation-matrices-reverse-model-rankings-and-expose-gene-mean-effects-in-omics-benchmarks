@@ -166,6 +166,9 @@ sci-Plex3 sensitivity analysis in which the shared-response predictor excludes a
 
 Exploratory restriction of the seven-model comparison. part=ranks gives model means and ranks against beta2020 and dcic2021; part=contrasts gives the 21 pair differences with simultaneous intervals over 42 contrasts, 20,000 paired drug resamples, seed 20261217, for all records, records with identical and readable signatures, and records whose signatures are all 24 h and 10 μM. Written by code/seven_single_step/restriction_24h_10uM.py.
 
+## Table S51f
+Gain in drug-mean Pearson correlation when the CD shared response is replaced by the MODZ shared response, with the MODZ residual or the CD residual held fixed, for the seven published models on the 3,462 records of S51. Rows with part = gains give each model, the MultiDCP/TranSiGen ratio and the difference between MultiDCP and the next-largest gain; rows with part = summary give the Spearman correlation between the two sets of gains and the share of draws with identical order or all gains positive. Intervals are 2.5th and 97.5th percentiles of 2,000 drug resamples (seed 20261216). Written by code/seven_single_step/exchange_gain_ci.py. Shown in Additional file 3, Fig. S9.
+
 ## Table S55
 
 All 3,569 rebuilt records, with both references rebuilt from all signatures or from the 4,858 signatures at 24 h and 10 μM only. Summary rows, model means and ranks, and the 21 pair differences with simultaneous 95% intervals over 84 contrasts (20,000 paired drug resamples, NumPy SeedSequence [20261217, 55]). The part column identifies summary, ranks and contrasts. Written by code/seven_single_step/matched_24h_10uM.py.

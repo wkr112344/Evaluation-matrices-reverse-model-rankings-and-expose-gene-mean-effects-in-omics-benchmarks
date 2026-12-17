@@ -1,0 +1,22 @@
+part,residual,model,gain,lo95,hi95
+gains,fixed MODZ remainder,CIGER,0.014635,0.012738,0.016568
+gains,fixed MODZ remainder,DeepCE,0.011813,0.009496,0.013991
+gains,fixed MODZ remainder,MultiDCP,0.075821,0.074031,0.077504
+gains,fixed MODZ remainder,PRnet,0.006114,0.005076,0.007178
+gains,fixed MODZ remainder,PertDiT,0.002066,0.000978,0.00317
+gains,fixed MODZ remainder,TranSiGen,0.017095,0.01562,0.018541
+gains,fixed MODZ remainder,XPert,0.010484,0.009147,0.01188
+gains,fixed MODZ remainder,MultiDCP/TranSiGen ratio,4.435398,4.089866,4.8362
+gains,fixed MODZ remainder,MultiDCP minus largest other,0.058727,0.056655,0.060685
+gains,fixed CD remainder,CIGER,0.014588,0.012742,0.016459
+gains,fixed CD remainder,DeepCE,0.012361,0.010159,0.014353
+gains,fixed CD remainder,MultiDCP,0.074804,0.073094,0.076405
+gains,fixed CD remainder,PRnet,0.006574,0.005534,0.007611
+gains,fixed CD remainder,PertDiT,0.002285,0.001216,0.003379
+gains,fixed CD remainder,TranSiGen,0.01731,0.015869,0.018758
+gains,fixed CD remainder,XPert,0.010839,0.009544,0.012235
+gains,fixed CD remainder,MultiDCP/TranSiGen ratio,4.321351,3.99096,4.704421
+gains,fixed CD remainder,MultiDCP minus largest other,0.057494,0.055546,0.05937
+summary,both,Spearman rho of gains across residual backgrounds,1.0,0.964286,1.0
+summary,both,share of draws with identical model order in both backgrounds,0.9335,,
+summary,both,share of draws with all 7 gains positive,1.0,,
