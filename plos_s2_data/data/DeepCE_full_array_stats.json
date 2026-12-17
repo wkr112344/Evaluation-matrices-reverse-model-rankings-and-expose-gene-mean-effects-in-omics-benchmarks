@@ -1,0 +1,51 @@
+{
+ "source_arrays": {
+  "predictions": {
+   "file": "4d806f3dae0462dcaac274dd83f81b6b35d15bbc1832732f053fcb95e6e6dce5.npy",
+   "sha256": "4d806f3dae0462dcaac274dd83f81b6b35d15bbc1832732f053fcb95e6e6dce5",
+   "bytes": 62556920
+  },
+  "ground_truth": {
+   "file": "f91f2feadcfc16474ee10ca194cbf73f7b07a5464815c74303aab5cd8f6dbbf3.npy",
+   "sha256": "f91f2feadcfc16474ee10ca194cbf73f7b07a5464815c74303aab5cd8f6dbbf3",
+   "bytes": 62556920
+  },
+  "control": {
+   "file": "790a0997f7abc7130ff16876c9a9115c86a7ef35be301b143570febc5ba12499.npy",
+   "sha256": "790a0997f7abc7130ff16876c9a9115c86a7ef35be301b143570febc5ba12499",
+   "bytes": 62556920
+  },
+  "test_identities": {
+   "file": "1c488790e6212273d9c16c816253fe83308d064df22353f3c7c4fb3fb0ae7c6c.csv",
+   "sha256": "1c488790e6212273d9c16c816253fe83308d064df22353f3c7c4fb3fb0ae7c6c",
+   "bytes": 682841
+  }
+ },
+ "shape": [
+  15991,
+  978
+ ],
+ "full_stats": {
+  "predictions": {
+   "mean": -0.06336725503206253,
+   "sd": 0.821402907371521,
+   "min": -13.735801696777344,
+   "max": 14.556588172912598
+  },
+  "ground_truth": {
+   "mean": -0.00835963524878025,
+   "sd": 0.7108331322669983,
+   "min": -13.552099227905273,
+   "max": 15.0
+  },
+  "control": {
+   "mean": 8.4359712600708,
+   "sd": 2.212754487991333,
+   "min": 0.0,
+   "max": 15.001700401306152
+  }
+ },
+ "mean_per_record_pearson_prediction_vs_ground_truth": 0.39668161614349967,
+ "run_index_pcc_saved": 0.3979973793029785,
+ "note": "test_predictions are DeepCE outputs minus the matched control (delta). The ground truth is X_pert - X_ctl in the canonical h5ad scale. Slice files are the first 100 test records of this fold, in row order."
+}

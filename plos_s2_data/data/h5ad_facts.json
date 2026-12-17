@@ -1,0 +1,35 @@
+{
+ "file": "l1000_sdst_78453.h5ad",
+ "sha256": "953110b4e25491aa8985a38f6d90e801ddc1dc32bbdfd71de5623c7bc4ade153",
+ "shape_X": [
+  78453,
+  978
+ ],
+ "shape_X_ctl": [
+  78453,
+  978
+ ],
+ "obs_fixed": {
+  "pert_time": [
+   "24.0"
+  ],
+  "pert_time_unit": [
+   "h"
+  ],
+  "pert_dose": [
+   "10.0"
+  ],
+  "pert_dose_unit": [
+   "uM"
+  ],
+  "pert_type": [
+   "trt_cp"
+  ]
+ },
+ "X_sample_range": [
+  0.0,
+  15.001299858093262
+ ],
+ "median_sum_2powX_minus_1_over_500_rows": 1068927.5640155259,
+ "note": "X is consistent with log2(raw L1000 counts + 1) per well (ceiling 15); it is not library-size normalised and not a z-scored signature. X_ctl is the matched vehicle control in obsm['X_ctl']."
+}

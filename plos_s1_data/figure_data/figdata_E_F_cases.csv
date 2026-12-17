@@ -1,0 +1,3 @@
+row,cell,drug,rho,D_beta2020,D_dcic2021,prediction_separation,reference_separation,interaction,directional_alignment,specified_crossover,opposite_crossover,signature_relation,adaptation_holdout,rho_quartile,case
+601,A375,BRD-K46469693,0.176411,0.161395,0.094303,1.143533,1.283424,0.067093,0.045715,False,False,identical,True,1,E_low_agreement_no_reversal
+4450,HT29,BRD-A76490030,0.806058,0.072612,-0.1029,0.672601,0.622803,0.175512,0.418985,True,False,identical,True,4,F_high_agreement_reversal

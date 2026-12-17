@@ -1,4 +1,7 @@
-# Evaluation matrix dependence in omics prediction benchmarks: training–evaluation alignment, gene-mean effects and ranking stability
+# Changing only how reference signatures are constructed reverses model rankings in perturbation prediction
+
+> **Current manuscript (17 Dec 2026, PLOS Computational Biology):** start at [MANUSCRIPT_20261217_MAP.md](MANUSCRIPT_20261217_MAP.md). Tables S32–S53 and their code are in [`plos_s1_data/`](plos_s1_data/); the seven-model vector check is in [`plos_s2_data/`](plos_s2_data/). The rest of this README describes the original analyses under their earlier numbering (Evaluation matrix dependence in omics prediction benchmarks: training–evaluation alignment, gene-mean effects and ranking stability).
+
 
 > The repository URL retains the earlier title slug; renaming it would break the citation in the manuscript.
 
@@ -103,7 +106,7 @@ covers the preceding study, not this one.
 
 ### Tables added for the PLOS Computational Biology submission
 
-Tables S32–S37 and Fig 4 were added after the GigaScience submission. They are supplied in the S1 Data archive of the PLOS Computational Biology submission, together with the code (`code/plot_fig4.py`, `code/recheck.py`). They are post hoc analyses of recorded scores. This pinned snapshot keeps the original analysis set S1–S31 plus S17b/S17c and is unchanged.
+Tables S32–S39 and the scripts for Figs 1, 3 and 4 were added after the GigaScience submission. They are supplied in the S1 Data archive of the PLOS Computational Biology submission, together with the code (`code/plot_fig4.py`, `code/recheck.py`). They are post hoc analyses of recorded scores. This pinned snapshot keeps the original analysis set S1–S31 plus S17b/S17c and is unchanged.
 
 The original study's open resources: [GitHub](https://github.com/lynn-1998/UniPert-G2CP_reproduce) | [Zenodo](https://zenodo.org/records/20355906)
 

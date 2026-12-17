@@ -1,0 +1,74 @@
+==============================================================================
+Seven published predictors: what vector each delivered (benchmark, Full condition, split 131419)
+==============================================================================
+1/7  Benchmark run index: target space recorded per run and model
+------------------------------------------------------------------------------
+target_space  canonical_expression_delta  model_specific_normalized_log_expression_delta
+model                                                                                   
+CIGER                                  5                                               0
+DeepCE                                 5                                               0
+MultiDCP                               5                                               0
+PRnet                                  0                                               5
+PertDiT                                0                                               5
+TranSiGen                              5                                               0
+XPert                                 25                                               0
+
+PASS  five models -> canonical_expression_delta; PRnet + PertDiT -> model_specific_normalized_log_expression_delta
+      ('Full' is the drug-feature condition of the benchmark, not a vector type; Zero/Shuffle are the ablations.)
+2/7  Shared SDST input: conditions, expression scale, gene order (h5ad facts exported from l1000_sdst_78453.h5ad)
+------------------------------------------------------------------------------
+   h5ad: l1000_sdst_78453.h5ad
+   sha256: 953110b4e25491aa8985a38f6d90e801ddc1dc32bbdfd71de5623c7bc4ade153
+   X shape: [78453, 978]  X_ctl shape: [78453, 978]
+   fixed obs: {'pert_time': ['24.0'], 'pert_time_unit': ['h'], 'pert_dose': ['10.0'], 'pert_dose_unit': ['uM'], 'pert_type': ['trt_cp']}
+   X range (500-row sample): [0.0, 15.001299858093262]  median sum(2^X - 1) = 1.07e+06
+   -> X behaves like log2(raw counts + 1) per well (ceiling 15); not library-size normalised, not a z-score signature
+   h5ad var['gene_symbol'] == landmark_symbols of 93_gene_map_12328_to_978.json (978/978)
+   columns of BOTH Y_beta2020 and Y_dcic2021: [9819, 9838, 8343, 2381, 11928, 4802] ... (internal_col of the same map)
+PASS  one shared 978-gene order for stored predictions and both references; no reordering in S31
+3/7  Stored DeepCE Full split131419 fold0 arrays: a control-relative delta, not absolute expression
+------------------------------------------------------------------------------
+   full predictions    mean -0.0634  sd 0.821  range [-13.74, 14.56]
+   full ground_truth   mean -0.0084  sd 0.711  range [-13.55, 15.00]
+   full control        mean +8.4360  sd 2.213  range [0.00, 15.00]
+   predictions    62556920  sha256=4d806f3dae0462dcaac274dd83f81b6b35d15bbc1832732f053fcb95e6e6dce5
+   ground_truth   62556920  sha256=f91f2feadcfc16474ee10ca194cbf73f7b07a5464815c74303aab5cd8f6dbbf3
+   control        62556920  sha256=790a0997f7abc7130ff16876c9a9115c86a7ef35be301b143570febc5ba12499
+   test_identities 682841  sha256=1c488790e6212273d9c16c816253fe83308d064df22353f3c7c4fb3fb0ae7c6c
+   slice (first 100 of 15,991 records): prediction mean -0.0743 sd 0.812 | ground truth mean -0.0155 sd 0.711 | control mean 8.506 sd 2.110
+   slice per-record r(prediction, ground truth): mean 0.3412 (full array value in stats: 0.3967)
+PASS  prediction is on the difference scale (mean ~0, sd ~0.8), while the matched control is absolute log-expression (~8.4).
+      A score against beta2020/dcic2021 therefore correlates a predicted post-minus-control difference with each reference.
+4/7  S31 was computed from these delivered arrays: exact recomputation for DeepCE records
+------------------------------------------------------------------------------
+   records replicated: 719;  max |recomputed - S31| beta2020 = 9.89e-17, dcic2021 = 9.93e-17
+   first three:
+                   sample_id  recomputed_pearson_beta2020  S31_pearson_beta2020  recomputed_pearson_dcic2021  S31_pearson_dcic2021
+A375:BRD-A16665823:24 h:10.0                     0.094329              0.094329                     0.053985              0.053985
+A375:BRD-A17883755:24 h:10.0                     0.078248              0.078248                    -0.057153             -0.057153
+A375:BRD-A30205217:24 h:10.0                    -0.040562             -0.040562                    -0.047511             -0.047511
+PASS  Pearson(prediction, Y_beta2020) and Pearson(prediction, Y_dcic2021) reproduce S31 for all 719 records mapped to the 11,275 evaluation pairs
+5/7  Reproduce three S31 Pearson values from raw vectors in the kit
+------------------------------------------------------------------------------
+   A375:BRD-A16665823:24 h:10.0      beta2020 0.094329  dcic2021 +0.053985
+   A375:BRD-A17883755:24 h:10.0      beta2020 0.078248  dcic2021 -0.057153
+   A375:BRD-A30205217:24 h:10.0      beta2020 -0.040562  dcic2021 -0.047511
+PASS
+6/7  PRnet/PertDiT applied their own normalization before subtracting the control (effect on the vector)
+------------------------------------------------------------------------------
+   100 h5ad rows: per-row r(canonical delta, normalize_total+log1p delta) median 0.9776, range 0.8871-0.9865
+   canonical delta sd 0.714 vs re-normalized delta sd 0.084
+PASS  the two transformed vectors are strongly but not identically related; PRnet/PertDiT are NOT on the canonical scale
+      (code evidence: evidence/training_shims/train_prnet.py lines ~121-140, 383-385; train_pertdit.py ~148-165, 438-443)
+7/7  Five canonical-model training shims use X and X_ctl without re-normalization
+------------------------------------------------------------------------------
+   code copies: evidence/training_shims/ (sha256 in evidence/training_shims_sha256.csv)
+   found in train_ciger.py      : x_deg = (x_pert - x_ctrl)
+   found in train_deepce.py     : np.save(os.path.join(pred_dir, "test_predictions.npy"), test_predictio
+   found in train_multidcp.py   : test_predictions = (predict_np - x_ctrl_test)
+   found in train_transigen.py  : test_predictions = (x2_pred_arr - x1_arr)
+   found in train_xpert.py      : predictions/test_predictions.npy   (N, 978)  ← deg_pred  = y_pred - ct
+PASS
+==============================================================================
+ALL CHECKS PASSED
+==============================================================================
