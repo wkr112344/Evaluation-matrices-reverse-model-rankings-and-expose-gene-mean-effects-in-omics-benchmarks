@@ -1,0 +1,73 @@
+subset,algorithm,comparison,cd_shrinkage,quantity,estimate,lo95,hi95,records,drugs
+all doses,characteristic direction,vehicle cells,0.1,shared_cos,0.229563,0.226855,0.232536,4458,188
+all doses,characteristic direction,vehicle cells,0.1,SHARED,0.030836,0.025788,0.036571,4458,188
+all doses,characteristic direction,vehicle cells,0.1,TRANSFER,0.029439,0.022376,0.037748,4458,188
+all doses,characteristic direction,vehicle cells,0.1,lead_SHARED_minus_TRANSFER,0.001397,-0.001995,0.004701,4458,188
+all doses,characteristic direction,all cells of cell line and replicate,0.1,shared_cos,-0.099658,-0.106711,-0.093247,4458,188
+all doses,characteristic direction,all cells of cell line and replicate,0.1,SHARED,-0.001655,-0.006357,0.003458,4458,188
+all doses,characteristic direction,all cells of cell line and replicate,0.1,TRANSFER,0.027307,0.020862,0.034724,4458,188
+all doses,characteristic direction,all cells of cell line and replicate,0.1,lead_SHARED_minus_TRANSFER,-0.028962,-0.032364,-0.025823,4458,188
+10 uM,characteristic direction,vehicle cells,0.1,shared_cos,0.228771,0.223999,0.23347,1093,187
+10 uM,characteristic direction,vehicle cells,0.1,SHARED,0.05564,0.047005,0.064709,1093,187
+10 uM,characteristic direction,vehicle cells,0.1,TRANSFER,0.060024,0.047286,0.073557,1093,187
+10 uM,characteristic direction,vehicle cells,0.1,lead_SHARED_minus_TRANSFER,-0.004384,-0.010654,0.001903,1093,187
+10 uM,characteristic direction,all cells of cell line and replicate,0.1,shared_cos,-0.095943,-0.106502,-0.085829,1093,187
+10 uM,characteristic direction,all cells of cell line and replicate,0.1,SHARED,0.02154,0.013859,0.029423,1093,187
+10 uM,characteristic direction,all cells of cell line and replicate,0.1,TRANSFER,0.057017,0.045395,0.069183,1093,187
+10 uM,characteristic direction,all cells of cell line and replicate,0.1,lead_SHARED_minus_TRANSFER,-0.035477,-0.041486,-0.029336,1093,187
+all doses,standardized difference,vehicle cells,,shared_cos,0.198922,0.191982,0.206294,4458,188
+all doses,standardized difference,vehicle cells,,SHARED,0.047491,0.040153,0.055282,4458,188
+all doses,standardized difference,vehicle cells,,TRANSFER,0.038544,0.031535,0.046035,4458,188
+all doses,standardized difference,vehicle cells,,lead_SHARED_minus_TRANSFER,0.008947,0.005466,0.01257,4458,188
+all doses,characteristic direction,vehicle cells,0.5,shared_cos,0.228593,0.225616,0.231875,4458,188
+all doses,characteristic direction,vehicle cells,0.5,SHARED,0.050972,0.042668,0.060214,4458,188
+all doses,characteristic direction,vehicle cells,0.5,TRANSFER,0.044862,0.035017,0.056159,4458,188
+all doses,characteristic direction,vehicle cells,0.5,lead_SHARED_minus_TRANSFER,0.006109,0.001783,0.010326,4458,188
+all doses,standardized difference,all cells of cell line and replicate,,shared_cos,-0.042463,-0.059386,-0.024396,4458,188
+all doses,standardized difference,all cells of cell line and replicate,,SHARED,-0.020855,-0.03451,-0.006336,4458,188
+all doses,standardized difference,all cells of cell line and replicate,,TRANSFER,0.050059,0.039172,0.062799,4458,188
+all doses,standardized difference,all cells of cell line and replicate,,lead_SHARED_minus_TRANSFER,-0.070914,-0.076603,-0.064483,4458,188
+all doses,characteristic direction,all cells of cell line and replicate,0.5,shared_cos,-0.070622,-0.078355,-0.063591,4458,188
+all doses,characteristic direction,all cells of cell line and replicate,0.5,SHARED,-0.005054,-0.013275,0.00388,4458,188
+all doses,characteristic direction,all cells of cell line and replicate,0.5,TRANSFER,0.039341,0.030113,0.049731,4458,188
+all doses,characteristic direction,all cells of cell line and replicate,0.5,lead_SHARED_minus_TRANSFER,-0.044395,-0.048534,-0.040416,4458,188
+10 uM,standardized difference,vehicle cells,,shared_cos,0.219764,0.205562,0.234215,1093,187
+10 uM,standardized difference,vehicle cells,,SHARED,0.087831,0.076353,0.100358,1093,187
+10 uM,standardized difference,vehicle cells,,TRANSFER,0.073045,0.061098,0.085814,1093,187
+10 uM,standardized difference,vehicle cells,,lead_SHARED_minus_TRANSFER,0.014786,0.008495,0.021056,1093,187
+10 uM,characteristic direction,vehicle cells,0.5,shared_cos,0.229892,0.225007,0.234644,1093,187
+10 uM,characteristic direction,vehicle cells,0.5,SHARED,0.092391,0.078873,0.106546,1093,187
+10 uM,characteristic direction,vehicle cells,0.5,TRANSFER,0.089576,0.072008,0.107739,1093,187
+10 uM,characteristic direction,vehicle cells,0.5,lead_SHARED_minus_TRANSFER,0.002815,-0.005061,0.01054,1093,187
+10 uM,standardized difference,all cells of cell line and replicate,,shared_cos,0.039268,0.014001,0.065139,1093,187
+10 uM,standardized difference,all cells of cell line and replicate,,SHARED,0.050823,0.030392,0.071662,1093,187
+10 uM,standardized difference,all cells of cell line and replicate,,TRANSFER,0.097887,0.07942,0.117337,1093,187
+10 uM,standardized difference,all cells of cell line and replicate,,lead_SHARED_minus_TRANSFER,-0.047064,-0.056027,-0.037968,1093,187
+10 uM,characteristic direction,all cells of cell line and replicate,0.5,shared_cos,-0.073766,-0.086198,-0.062178,1093,187
+10 uM,characteristic direction,all cells of cell line and replicate,0.5,SHARED,0.035627,0.022639,0.049033,1093,187
+10 uM,characteristic direction,all cells of cell line and replicate,0.5,TRANSFER,0.081334,0.064915,0.098437,1093,187
+10 uM,characteristic direction,all cells of cell line and replicate,0.5,lead_SHARED_minus_TRANSFER,-0.045707,-0.053108,-0.03832,1093,187
+all doses,characteristic direction,vehicle cells,0.9,shared_cos,0.230662,0.226094,0.235745,4458,188
+all doses,characteristic direction,vehicle cells,0.9,SHARED,0.074861,0.063126,0.087752,4458,188
+all doses,characteristic direction,vehicle cells,0.9,TRANSFER,0.05856,0.046828,0.071984,4458,188
+all doses,characteristic direction,vehicle cells,0.9,lead_SHARED_minus_TRANSFER,0.016301,0.011209,0.021459,4458,188
+all doses,characteristic direction,all cells of cell line and replicate,0.9,shared_cos,-0.02791,-0.039435,-0.018206,4458,188
+all doses,characteristic direction,all cells of cell line and replicate,0.9,SHARED,-0.01887,-0.032386,-0.004296,4458,188
+all doses,characteristic direction,all cells of cell line and replicate,0.9,TRANSFER,0.051134,0.039648,0.063986,4458,188
+all doses,characteristic direction,all cells of cell line and replicate,0.9,lead_SHARED_minus_TRANSFER,-0.070004,-0.075792,-0.063801,4458,188
+10 uM,characteristic direction,vehicle cells,0.9,shared_cos,0.239546,0.232778,0.246261,1093,187
+10 uM,characteristic direction,vehicle cells,0.9,SHARED,0.135334,0.116848,0.154119,1093,187
+10 uM,characteristic direction,vehicle cells,0.9,TRANSFER,0.112139,0.092033,0.13278,1093,187
+10 uM,characteristic direction,vehicle cells,0.9,lead_SHARED_minus_TRANSFER,0.023195,0.014279,0.032153,1093,187
+10 uM,characteristic direction,all cells of cell line and replicate,0.9,shared_cos,-0.060283,-0.079084,-0.04327,1093,187
+10 uM,characteristic direction,all cells of cell line and replicate,0.9,SHARED,0.051665,0.030905,0.072977,1093,187
+10 uM,characteristic direction,all cells of cell line and replicate,0.9,TRANSFER,0.102064,0.082203,0.122415,1093,187
+10 uM,characteristic direction,all cells of cell line and replicate,0.9,lead_SHARED_minus_TRANSFER,-0.050399,-0.059476,-0.041349,1093,187
+all doses,robust z-score of well profiles,all wells of the plate,,shared_cos,0.354956,0.349854,0.360172,4458,188
+all doses,robust z-score of well profiles,all wells of the plate,,SHARED,0.007754,0.001843,0.014272,4458,188
+all doses,robust z-score of well profiles,all wells of the plate,,TRANSFER,0.025333,0.019409,0.032034,4458,188
+all doses,robust z-score of well profiles,all wells of the plate,,lead_SHARED_minus_TRANSFER,-0.017579,-0.020565,-0.014476,4458,188
+all doses,robust z-score of well profiles,vehicle wells of the plate,,shared_cos,0.189561,0.182913,0.197313,4458,188
+all doses,robust z-score of well profiles,vehicle wells of the plate,,SHARED,0.031931,0.026786,0.037517,4458,188
+all doses,robust z-score of well profiles,vehicle wells of the plate,,TRANSFER,0.026687,0.021055,0.033371,4458,188
+all doses,robust z-score of well profiles,vehicle wells of the plate,,lead_SHARED_minus_TRANSFER,0.005244,0.002932,0.007609,4458,188

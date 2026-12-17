@@ -1,0 +1,7 @@
+benchmark_reference,search_library,benchmark_first_choice,task_best,spearman,spearman_lo95,spearman_hi95,task_loss_of_first_choice,loss_lo95,loss_hi95,p_first_choice_is_task_worst
+MODZ,MODZ,MultiDCP,TranSiGen,0.357143,-0.071429,0.5,0.055691,0.037077,0.073854,0.225
+MODZ,CD,MultiDCP,TranSiGen,0.214286,-0.035714,0.608036,0.078409,0.059668,0.09666,0.555
+CD,MODZ,TranSiGen,TranSiGen,0.75,0.178571,0.857143,0.0,0.0,0.061205,0.027
+CD,CD,TranSiGen,TranSiGen,0.928571,0.642857,1.0,0.0,0.0,0.040045,0.0
+MODZ without shared,MODZ,TranSiGen,TranSiGen,0.785714,0.321429,0.785714,0.0,0.0,0.013877,0.0005
+MODZ without shared,CD,TranSiGen,TranSiGen,0.857143,0.571429,0.964286,0.0,0.0,0.007579,0.0

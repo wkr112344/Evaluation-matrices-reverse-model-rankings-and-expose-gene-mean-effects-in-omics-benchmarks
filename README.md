@@ -1,11 +1,11 @@
-# Changing only how reference signatures are constructed reverses model rankings in perturbation prediction
+# Reference signature construction reverses model rankings in a LINCS perturbation prediction benchmark
 
-> **Current manuscript (17 Dec 2026, PLOS Computational Biology):** start at [MANUSCRIPT_20261217_MAP.md](MANUSCRIPT_20261217_MAP.md). Tables S32–S53 and their code are in [`plos_s1_data/`](plos_s1_data/); the seven-model vector check is in [`plos_s2_data/`](plos_s2_data/). The rest of this README describes the original analyses under their earlier numbering (Evaluation matrix dependence in omics prediction benchmarks: training–evaluation alignment, gene-mean effects and ranking stability).
+> **Current manuscript (BMC Genomics submission, 17 Dec 2026):** start at [MANUSCRIPT_BMC_20261217_MAP.md](MANUSCRIPT_BMC_20261217_MAP.md). Additional file 1 (Tables S1–S55 and code) is in [`bmc_additional_file_1/`](bmc_additional_file_1/) and Additional file 4 in [`bmc_additional_file_4/`](bmc_additional_file_4/). The submission snapshot is tag `bmc-genomics-submission-20261217`. The rest of this README describes the original analyses under their earlier numbering.
 
 
 > The repository URL retains the earlier title slug; renaming it would break the citation in the manuscript.
 
-Reproducibility package for a manuscript now under review at PLOS Computational Biology (previously submitted to GigaScience). This repository holds
+Reproducibility package for a manuscript submitted to BMC Genomics (an earlier version was submitted to GigaScience). This repository holds
 the analysis and figure-build code, the frozen prediction and reference matrices, the numbered
 supplementary tables and the reproduction driver.
 

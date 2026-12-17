@@ -1,0 +1,9 @@
+# Single-step reconstruction for the seven published predictors (Tables S48–S52, S54 and S55)
+
+Inputs: the benchmark prediction archive `benchmark_predictions.zip` [28] (BENCH_PRED_ZIP), the study repository `zenodo/source_data` (REPO_SOURCE_DATA) and the outputs of code/single_step/ (SINGLE_STEP_OUT: eval_signatures.csv, sig_beta2020_modz_978.npy, sig_dcic2021_cd_978.npy, Y_gse92742_11275x978.npy). Outputs go to SEVEN_SS_OUT.
+
+Order: extract.py (reads the Full-condition predictions of the five test folds, keeps for each model the run that reproduces table S31; TranSiGen uses a different seed per fold, XPert seed 1729) → seven_simul.py (S48, S48b; simultaneous 95% intervals as in S34, 20,000 paired drug resamples, critical value over 84 contrasts) → seven_sweep.py (S49, S49b; MODZ→CD mixture, 2,000 drug resamples, seed 20261216). → target_strata.py (S50; records stratified by r(target, MODZ) − r(target, CD), run after extract.py). → shared_response.py (S51, S51b–S51d; also needs REPO_SOURCE_DATA) → signature_search.py (S52, S52b).
+
+After extract.py, run seven_simul_family.py for Table S48c and shared_response_gse92742.py for Table S51e. Run matched_24h_10uM.py for Table S55. It uses the same 3,569 records for all four reference profiles and reports one 84-contrast family. The original 84 contrasts in S48 refer to a different set of four profiles.
+
+For Table S54, run `python code/seven_single_step/restriction_24h_10uM.py Additional_file_1.zip output_directory` from the extracted root, using the path to the original zip file. Its ranks.csv and contrasts.csv correspond to the two values in the part column of S54.

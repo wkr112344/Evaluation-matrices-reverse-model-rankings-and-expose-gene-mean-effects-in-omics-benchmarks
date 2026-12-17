@@ -1,0 +1,6 @@
+family,critical,comparison,opposite,same,includes_zero,opposite_pairs
+105_contrasts_5_refs,3.165,beta2020 vs rebuilt_CD_only_change,6,6,9,CIGER-MultiDCP;DeepCE-MultiDCP;MultiDCP-PRnet;MultiDCP-PertDiT;MultiDCP-TranSiGen;MultiDCP-XPert
+105_contrasts_5_refs,3.165,rebuilt_MODZ vs rebuilt_CD_only_change,6,6,9,CIGER-MultiDCP;DeepCE-MultiDCP;MultiDCP-PRnet;MultiDCP-PertDiT;MultiDCP-TranSiGen;MultiDCP-XPert
+105_contrasts_5_refs,3.165,beta2020 vs dcic2021,6,6,9,CIGER-MultiDCP;DeepCE-MultiDCP;MultiDCP-PRnet;MultiDCP-PertDiT;MultiDCP-TranSiGen;MultiDCP-XPert
+105_contrasts_5_refs,3.165,beta2020 vs GSE92742_MODZ,0,17,4,
+42_contrasts_rebuilt_MODZ_vs_CD,3.0805,rebuilt_MODZ vs rebuilt_CD_only_change,6,6,9,CIGER-MultiDCP;DeepCE-MultiDCP;MultiDCP-PRnet;MultiDCP-PertDiT;MultiDCP-TranSiGen;MultiDCP-XPert
