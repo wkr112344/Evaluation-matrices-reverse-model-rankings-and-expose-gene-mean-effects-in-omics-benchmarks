@@ -8,7 +8,7 @@ The 20 thematic groups below organize the 52 machine-readable CSV files. For eac
 | --- | --- | --- | --- |
 | Seven-model core scores | S33 | S31 | Fixed predictions, matched records, drug-weighted model means and ranks. |
 | Pairwise rank reversals | S34 | S39 | All 21 contrasts and supported direction classes. |
-| Core sample and fold sensitivity | S36b | S35, S36 | Omissions, matched signatures, NPC and prefilter exclusions. |
+| Core sample and fold sensitivity | S36b | S35, S36 | Omissions, matched signatures, NPC and S26 exclusions. |
 | Dose and time sensitivity | S55 | S54 | Strict restriction and matched-signature reconstruction. |
 | Breadth across cell lines and model pairs | S56b | S56a | Within-cell reversals and changes in pairwise score gaps. |
 | Matched benchmark-target comparison | S57b | S57, S57c | Same 3,603 records on three endpoints, canonical-target sensitivity and provenance. |

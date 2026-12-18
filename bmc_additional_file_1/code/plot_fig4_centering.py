@@ -1,7 +1,7 @@
-"""Plot Figure 4 (gene centering in LINCS and DepMap) from tables S20, S21 and S6 in the extracted S1 Data archive.
-Usage: python code/plot_fig4_centering.py [--input csv] [--out Fig4.pdf]
-Panel D shows the training-by-reference interaction I for each dataset on its own axis, before and after
-removing gene means. No ratio between datasets is drawn. Panels label the adapted versions beta-trained and dcic-trained."""
+"""Plot the LINCS centering panels A–D of main Fig. 4 from S20 and S21.
+Usage: python code/plot_fig4_centering.py [--input csv] [--out Fig4AD.pdf]
+Panel D retains the original LINCS estimator and crossed-bootstrap intervals.
+"""
 from argparse import ArgumentParser
 from pathlib import Path
 import numpy as np
@@ -49,12 +49,10 @@ def rec(panel, series, value, **kw):
     plotdata.append(dict(figure=7, panel=panel, series=series, value=value, **kw))
 
 
-S24 = pd.read_csv(O_SRC / "Supplementary Material - S20_lincs_perdrug_raw_vs.csv")
+S20_raw = pd.read_csv(O_SRC / "Supplementary Material - S20_lincs_perdrug_raw_vs.csv")
 S23 = pd.read_csv(O_SRC / "Supplementary Material - S21_lincs_crossed_bootstrap.csv")
-S6 = pd.read_csv(O_SRC / "Supplementary Material - S6_depmap_interaction_bootstrap.csv")
-# S4 is DepMap-only; not used by this figure (kept out to avoid mixing datasets).
 
-cm = S24[S24.predictor == "controlled_model"]
+cm = S20_raw[S20_raw.predictor == "controlled_model"]
 
 
 def arm_table(analysis):
@@ -83,18 +81,12 @@ _ci = {}
 for an, key in [("raw", "raw"), ("removed", "residualized")]:
     r = S23[Q.str.startswith("interaction I") & (N == an)].iloc[0]
     _ci[key] = (r.point_estimate, r.ci_low, r.ci_high, int(r.rounds))
-dm_raw = S6[S6.analysis == "raw"].iloc[0]
-dm_res = S6[S6.analysis == "residualized"].iloc[0]
 
 lincs_raw_pt, lincs_raw_lo, lincs_raw_hi, lincs_rounds = _ci["raw"]
 lincs_res_pt, lincs_res_lo, lincs_res_hi, _ = _ci["residualized"]
-depmap_raw_pt, depmap_raw_lo, depmap_raw_hi = dm_raw.estimate, dm_raw.ci_low, dm_raw.ci_high
-depmap_res_pt, depmap_res_lo, depmap_res_hi = dm_res.estimate, dm_res.ci_low, dm_res.ci_high
 
 print(f"  LINCS  I raw      {lincs_raw_pt:.4f} [{lincs_raw_lo:.4f}, {lincs_raw_hi:.4f}]")
 print(f"  LINCS  I removed  {lincs_res_pt:.4f} [{lincs_res_lo:.4f}, {lincs_res_hi:.4f}]")
-print(f"  DepMap I raw      {depmap_raw_pt:.4f} [{depmap_raw_lo:.4f}, {depmap_raw_hi:.4f}]")
-print(f"  DepMap I removed  {depmap_res_pt:.4f} [{depmap_res_lo:.4f}, {depmap_res_hi:.4f}]")
 for tag, I, dl in [("raw", I_raw, delta_raw), ("residualized", I_res, delta_res)]:
     rec("A", f"interaction per-drug mean ({tag})", float(I.mean()), n=int(len(I)))
     for a in ["beta-trained", "dcic-trained"]:
@@ -110,7 +102,7 @@ gs = fig.add_gridspec(2, 2, hspace=0.72, wspace=0.30,
                       left=0.135, right=0.965, top=0.955, bottom=0.215)
 
 # Header carries the title only. The "removed =" definition, the interaction
-# algebra and the LINCS/DepMap summary all moved to the caption, where the reader
+# algebra and the LINCS summary all moved to the caption, where the reader
 # looks for method text; in-panel they read as a second caption and crowd the
 # figure. The numbers were already restated in the footnote under panel D.
 
@@ -166,14 +158,13 @@ ax.set_title("B  Training state \u00d7 reference", loc="left", weight="bold", fo
 
 # ---- C: gene-level background
 # The controlled-model scores come from S23 (`score` rows, already drug-equal-weight
-# means with bootstrap CIs); the gene-mean baseline comes from S24 (same drugs, same
-# metric), so the two bars are directly comparable. S4 is DepMap-only and is NOT used here.
+# means with bootstrap CIs); the gene-mean baseline comes from S20_raw (same drugs, same
 ax = fig.add_subplot(gs[1, 0])
 refs = ["beta2020", "dcic2021"]
 cm_mean = [S23[(S23.quantity == "score") & (S23.arm == "beta-trained") & (S23.reference == r) & (N == "raw")].point_estimate.iloc[0]
            for r in refs]
-gb_mean = [float(S24[(S24.predictor == "gene_mean_baseline") & (S24.analysis == "raw")
-                     & (S24.reference == r)].pearson.mean()) for r in refs]
+gb_mean = [float(S20_raw[(S20_raw.predictor == "gene_mean_baseline") & (S20_raw.analysis == "raw")
+                     & (S20_raw.reference == r)].pearson.mean()) for r in refs]
 x = np.arange(len(refs))
 w = 0.34
 for i, r in enumerate(refs):
@@ -197,10 +188,8 @@ ax.legend(frameon=False, loc="lower left", bbox_to_anchor=(0.0, 1.005),
 ax.set_title("C  Model vs gene-mean baseline (Pearson)", loc="left",
              weight="bold", fontsize=9, pad=20, path_effects=OUTLINE)
 
-# ---- D: interaction I; each dataset on its own scale (annotation 36)
-# Two stacked axes, one per dataset.  Each axis has its own x range so that the
-# LINCS and DepMap values are never read as a common magnitude or a ratio.
-innerD = gs[1, 1].subgridspec(2, 1, hspace=0.95, height_ratios=[1, 1])
+# ---- D: LINCS interaction I, raw and centered
+
 
 
 def _bar_row(ax, yv, pt, lo, hi, col, txt_x, ha):
@@ -212,7 +201,7 @@ def _bar_row(ax, yv, pt, lo, hi, col, txt_x, ha):
 
 
 # --- LINCS L1000
-ax = fig.add_subplot(innerD[0])
+ax = fig.add_subplot(gs[1, 1])
 ax.set_title("D  LINCS L1000: interaction I", loc="left", weight="bold", fontsize=9,
              pad=6, path_effects=OUTLINE)
 ax.set_xlim(-0.010, 0.420)
@@ -228,43 +217,12 @@ ax.set_yticklabels(["raw", "gene-mean\nremoved"], fontsize=7.5)
 ax.set_xticks([0.0, 0.1, 0.2, 0.3])
 ax.tick_params(axis="x", labelsize=7.0)
 
-# --- DepMap controlled networks
-ax = fig.add_subplot(innerD[1])
-ax.set_title("DepMap controlled networks: interaction I", loc="left", weight="bold",
-             fontsize=9, pad=6, path_effects=OUTLINE)
-ax.set_xlim(-0.012, 0.086)
-ax.set_ylim(-0.52, 1.80)
-ax.text(0.127, 0.975, "Mean: training-set gene means · Unit: test cell line",
-        transform=ax.transAxes, va="top", ha="left", fontsize=6.6, color=GRAY, zorder=6,
-        bbox=dict(facecolor="white", edgecolor="none", pad=0.5))
-_bar_row(ax, 1.0, depmap_raw_pt, depmap_raw_lo, depmap_raw_hi, BLUE, depmap_raw_hi + 0.002, "left")
-_bar_row(ax, 0.0, depmap_res_pt, depmap_res_lo, depmap_res_hi, ORANGE, depmap_res_hi + 0.002, "left")
-ax.axvline(0, color=DARK, lw=1.1, zorder=1.5)
-ax.set_yticks([1.0, 0.0])
-ax.set_yticklabels(["raw", "gene-mean\nremoved"], fontsize=7.5)
-ax.set_xticks([0.0, 0.02, 0.04, 0.06])
-ax.tick_params(axis="x", labelsize=7.0)
-ax.set_xlabel("Training × reference interaction  I", fontsize=8)
+ax.set_xlabel("Training × reference interaction I", fontsize=8)
 
-rec("D", "DepMap interaction (raw)", depmap_raw_pt, ci_low=depmap_raw_lo, ci_high=depmap_raw_hi)
-rec("D", "DepMap interaction (residualized)", depmap_res_pt, ci_low=depmap_res_lo, ci_high=depmap_res_hi)
 rec("D", "LINCS interaction (raw)", lincs_raw_pt, ci_low=lincs_raw_lo, ci_high=lincs_raw_hi,
     n=lincs_rounds)
 rec("D", "LINCS interaction (residualized)", lincs_res_pt, ci_low=lincs_res_lo, ci_high=lincs_res_hi,
     n=lincs_rounds)
-
-fig.text(0.020, 0.135,
-         "D, interaction I (estimate, 95% CI). LINCS L1000: raw +0.2785 [0.2646, 0.2889]; "
-         "gene-mean removed +0.1969 [0.1849, 0.2073].\n"
-         "DepMap controlled networks: raw +0.0563 [0.0559, 0.0570]; gene-mean removed "
-         "−0.0005 [−0.0047, 0.0046]; the 95% CI includes zero.\n"
-         "LINCS: mean vector per gene from records of the other 2,036 drugs; unit drug × cell line "
-         "(2,000 crossed-bootstrap draws).\n"
-         "DepMap: mean vector from training-set gene means; unit test cell line, mean of five seeds "
-         "(10,000 bootstrap draws over seeds and lines).\n"
-         "Each dataset is on its own scale; centering vectors and aggregation units differ, "
-         "so no ratio between datasets is implied.",
-         fontsize=7.0, color=GRAY, va="top", linespacing=1.5)
 
 fig.savefig(args.out)
 plt.close(fig)
