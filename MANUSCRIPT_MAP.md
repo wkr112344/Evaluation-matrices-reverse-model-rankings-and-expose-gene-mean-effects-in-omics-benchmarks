@@ -1,4 +1,4 @@
-# Mapping for the BMC Genomics submission (19 December 2026, v17)
+# Mapping for the BMC Genomics submission package (v18.2)
 
 Manuscript: "Reference signature construction reverses model rankings in a LINCS perturbation prediction benchmark" (Research article, BMC Genomics, Transcriptomic Methods).
 
@@ -13,4 +13,4 @@ Manuscript: "Reference signature construction reverses model rankings in a LINCS
 
 Large inputs not stored here: the beta2020 level 5 MODZ matrix, the dcic2021 CD coefficient matrix (`cp_coeff_mat.gctx`), GEO GSE92742 level 5, the benchmark prediction archive of Bai et al. (`benchmark_predictions.zip`) and sci-Plex3 (GEO GSM4150378). The READMEs in `bmc_additional_file_1/code/` name the environment variables that point to them.
 
-The current submission snapshot is git tag `bmc-genomics-submission-v18` (19 December 2026). Earlier snapshots are kept as tags `bmc-genomics-submission-20261217` (17 December 2026) and `gigascience-submission-20261209` (earlier GigaScience version).
+The current submission snapshot is git tag `bmc-genomics-submission-v18.2`. Earlier snapshots are kept under their original tags.

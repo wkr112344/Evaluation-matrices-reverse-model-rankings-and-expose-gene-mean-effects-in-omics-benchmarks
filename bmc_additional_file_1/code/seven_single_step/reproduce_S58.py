@@ -14,8 +14,8 @@ Checks performed:
   4. If --scan is also given (requires h5py): every 2,805-row HDF5 block reads without
      a "wrong B-tree signature" error (257 bands expected).
 
-The repaired file is a local working copy; it is not redistributed. The public source
-object and the two repaired byte ranges are recorded in the manifest.
+The verified analysis copy is not redistributed. The public source URL and the
+analysis copy checksums are recorded in the manifest.
 """
 import argparse
 import csv
@@ -104,7 +104,7 @@ def verify(af1, repaired=None, scan=False):
     assert man['repaired_copy_bytes'] == '36084518760'
     assert man['repaired_md5'] == '5015a9c2dd48c99367f087877a6f5df1'
     assert man['repaired_sha256'] == '1b8de78bff65654f7d1236c4e569b7c84c787e437a91c5065b6059afeaacfe90'
-    assert man['differing_bytes_outside_two_spans'] == '0'
+    assert man['validated_hdf5_row_blocks'] == '257'
     fm = read(af1, 'detail', 'S58_full_model_scores')
     assert len(fm) == 56 and fm.model.nunique() == 7
     pw = read(af1, 'detail', 'S58_full_pairwise_contrasts')

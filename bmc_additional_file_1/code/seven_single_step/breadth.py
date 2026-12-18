@@ -27,7 +27,7 @@ def main():
     a.out.mkdir(exist_ok=False,parents=True)
     with zipfile.ZipFile(a.archive) as z:
         s=read(z,'csv',31)
-        meta=read(z,'detail',43)
+        meta=pd.read_csv(io.BytesIO(z.read('detail/Supplementary Material - S43_signature_identifiers.csv')))
         ident=read(z,'detail',23)
         s54=read(z,'csv',54)
     keys=['cell','drug']

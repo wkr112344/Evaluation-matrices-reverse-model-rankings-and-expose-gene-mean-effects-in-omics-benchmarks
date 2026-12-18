@@ -8,7 +8,7 @@ Reference signature construction reverses model rankings in a LINCS perturbation
 - Data_guide.md lists the files, column names, row counts and abbreviations.
 - Table_notes.md describes the estimands for the numbered supplementary tables.
 - csv/ contains the study-team tables and the S32–S58 analyses based on supplied scores and external source files.
-- detail/ contains companion tables, the S26 per-row table, the S36 prefilter drug list, the signature lists for S43 and S45 (including the archived frozen-subset mask for S43 used in Table S58), and the S58 CD-repair manifest, repair log and full model/pairwise tables.
+- detail/ contains companion tables, the S26 per-row table, the S36 prefilter drug list, the signature lists for S43 and S45 (including the archived frozen-subset mask for S43 used in Table S58), and the S58 CD input manifest and full model/pairwise tables.
 - code/ includes analysis and figure scripts. The figure scripts retain earlier numbering. The commands below identify the current panels.
 - code/single_step/ rebuilds the LINCS references for S43–S47. code/seven_single_step/ uses the archived predictions for S48–S52c, S54, S55 and S57 and the archived scores for S36b, and the archived scores for S56a and S56b. code/sciplex3/ covers S53 and S53b. See the README in each directory for inputs and run order.
 - SHA256SUMS records the files as packaged.

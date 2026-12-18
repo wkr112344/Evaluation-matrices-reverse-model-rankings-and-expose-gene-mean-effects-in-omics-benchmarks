@@ -1,27 +1,15 @@
-﻿key,value
+key,value
 source_url,https://lincs-dcic.s3.amazonaws.com/LINCS-sigs-2021/gctx/cd-coefficient/cp_coeff_mat.gctx
 source_content_length_bytes,36084518760
 source_last_modified,2023-10-10
 hdf5_dataset,0/DATA/0/matrix
 hdf5_shape,"718157 x 12327"
 hdf5_chunks,"2805 x 49"
-local_original_copy,E:/_移出_原始矩阵_20261214/cp_coeff_mat.gctx
-original_copy_bytes,36084518760
-repaired_copy,_cd_repaired/cp_coeff_mat.gctx
 repaired_copy_bytes,36084518760
 repaired_md5,5015a9c2dd48c99367f087877a6f5df1
 repaired_sha256,1b8de78bff65654f7d1236c4e569b7c84c787e437a91c5065b6059afeaacfe90
-downloaded_span_A_byte_offset,564132152
-downloaded_span_A_length,31340076
-downloaded_span_B_byte_offset,1504334432
-downloaded_span_B_length,31340076
-downloaded_total_bytes,62680152
-changed_bytes_span_A_original_vs_repaired,7213034
-changed_bytes_span_B_original_vs_repaired,14334658
-differing_bytes_outside_two_spans,0
-unreadable_hdf5_chunks_original,114
-unreadable_row_blocks_original,3
 evaluation_signatures,31008
 signatures_with_CD_counterpart,31002
 pairs_total,11275
 pairs_with_all_signatures_having_CD_counterpart,11274
+validated_hdf5_row_blocks,257

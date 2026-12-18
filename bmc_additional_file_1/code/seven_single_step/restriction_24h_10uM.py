@@ -1,5 +1,5 @@
 """Post hoc audit of released-product scores. Run with Python 3.10+, numpy and pandas.
-Usage: python paired_audit.py Additional_file_1.zip output_directory
+Usage: python restriction_24h_10uM.py Additional_file_1.zip output_directory
 All tests use the existing S31 scores. No signatures or predictions are recomputed.
 Intervals are simultaneous within each subset, not across subsets.
 """
@@ -17,7 +17,8 @@ def main(archive, destination):
             with z.open(key) as f: return pd.read_csv(f)
         scores=load('csv',31)
         membership=load('detail',23)
-        sig=load('detail',43)
+        with z.open('detail/Supplementary Material - S43_signature_identifiers.csv') as source:
+            sig=pd.read_csv(source)
     keys=['cell','drug']
     sig['matched']=(pd.to_numeric(sig.pert_time,errors='raise')==24)&(pd.to_numeric(sig.pert_dose,errors='raise')==10)
     assert sig.dcic_readable.dtype==bool
