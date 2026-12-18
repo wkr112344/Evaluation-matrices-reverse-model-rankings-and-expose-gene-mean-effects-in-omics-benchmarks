@@ -18,7 +18,7 @@ def main():
     out=args.review_out
     key=['row','cell','drug','sig']
     meta=pd.read_csv(src/'eval_signatures.csv')
-    orig=pd.read_csv(next((root/'detail').glob('* - S43_*.csv')))
+    orig=pd.read_csv(next((root/'detail').glob('* - S43_signature_identifiers.csv')))
     assert len(orig)==len(meta)==31008
     for f in (orig,meta):
         assert not f.duplicated(key).any()
@@ -26,7 +26,7 @@ def main():
     flags=orig.set_index(key).dcic_readable.loc[pd.MultiIndex.from_frame(meta[key])].to_numpy()
     if not np.array_equal(flags,meta.dcic_readable.to_numpy()):
         raise ValueError('Readability differs from the S43 archive. Follow the instructions for the frozen mask first.')
-    assert meta.groupby('row').dcic_readable.all().sum()==11236
+    assert meta.groupby('row').dcic_readable.all().sum()==11274
     for filename in ['sig_beta2020_modz_978.npy','sig_dcic2021_cd_978.npy','Y_gse92742_11275x978.npy']:
         assert (src/filename).is_file(),filename
     assert args.sdst_h5ad.is_file() and args.repo_source_data.is_dir()

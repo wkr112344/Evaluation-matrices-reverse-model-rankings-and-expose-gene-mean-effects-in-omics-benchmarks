@@ -4,11 +4,11 @@ Reference signature construction reverses model rankings in a LINCS perturbation
 
 ## Contents
 
-- Supplementary_table_index.md is the reader-facing index of 20 related analysis groups. Original numerical CSV identifiers are retained for the reproducibility scripts.
+- Supplementary_table_index.md is the reader-facing index of 21 related analysis groups. Original numerical CSV identifiers are retained for the reproducibility scripts.
 - Data_guide.md lists the files, column names, row counts and abbreviations.
 - Table_notes.md describes the estimands for the numbered supplementary tables.
-- csv/ contains the study-team tables and the S32–S57 analyses based on supplied scores and external source files.
-- detail/ contains companion tables, the S36 prefilter drug list and the signature lists for S43 and S45.
+- csv/ contains the study-team tables and the S32–S58 analyses based on supplied scores and external source files.
+- detail/ contains companion tables, the S26 per-row table, the S36 prefilter drug list, the signature lists for S43 and S45 (including the archived frozen-subset mask for S43 used in Table S58), and the S58 CD-repair manifest, repair log and full model/pairwise tables.
 - code/ includes analysis and figure scripts. The figure scripts retain earlier numbering. The commands below identify the current panels.
 - code/single_step/ rebuilds the LINCS references for S43–S47. code/seven_single_step/ uses the archived predictions for S48–S52c, S54, S55 and S57 and the archived scores for S36b, and the archived scores for S56a and S56b. code/sciplex3/ covers S53 and S53b. See the README in each directory for inputs and run order.
 - SHA256SUMS records the files as packaged.
@@ -28,7 +28,7 @@ python code/plot_fig4_geometry.py --input figure_data --out Fig3.pdf  # main Fig
 python code/make_geometry_tables.py --source <repository>/zenodo/source_data --s1data . --out reproduced_geometry
 ```
 
-Tables S57–S57c additionally require benchmark_predictions.zip and Table S31; run `python code/seven_single_step/benchmark_targets.py --archive benchmark_predictions.zip --af1-root . --out reproduced_S57`. The main recheck reads tables S20, S30 and S31, the S23 signature membership file and the S36 prefilter drug list. Preserve the relative paths of the original files. The random seed is 20261214, with separate streams by analysis and shared draws across the raw and centered versions of each G2CP cohort. These checks condition on the available drug-level and record-level scores and do not require network access. Plotting requires Matplotlib, and plot_fig4_centering.py also requires SciPy. The input-dependent calculations have been checked with Python 3.12.16.
+Tables S57–S57c additionally require benchmark_predictions.zip and Table S31; run `python code/seven_single_step/benchmark_targets.py --archive benchmark_predictions.zip --af1-root . --out reproduced_S57`. S58 records the complete-matrix reanalysis; validate its summary rows with `python code/seven_single_step/reproduce_S58.py --af1-root .` (add `--repaired-gctx <path> [--scan]` with a local repaired cp_coeff_mat.gctx). The main recheck reads tables S20, S30 and S31, the S23 signature membership file and the S36 prefilter drug list. Preserve the relative paths of the original files. The random seed is 20261214, with separate streams by analysis and shared draws across the raw and centered versions of each G2CP cohort. These checks condition on the available drug-level and record-level scores and do not require network access. Plotting requires Matplotlib, and plot_fig4_centering.py also requires SciPy. The input-dependent calculations have been checked with Python 3.12.16.
 
 ## Interpretation
 

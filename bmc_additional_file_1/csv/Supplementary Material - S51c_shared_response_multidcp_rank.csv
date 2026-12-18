@@ -1,9 +1,9 @@
 arm,MultiDCP_rank,MultiDCP_score,pairs_MultiDCP_ahead_CI,pairs_MultiDCP_behind_CI
-MODZ,1,0.089751,6,0
-CD,7,-0.009054,0,6
-MODZ shared only,1,0.222148,6,0
-CD shared only,7,-0.150979,0,5
-MODZ without shared,5,0.024459,2,3
-CD without shared,6,0.001305,0,3
-MODZ remainder + CD shared,6,0.01393,1,3
-CD remainder + MODZ shared,1,0.06575,6,0
+MODZ,1,0.089902,6,0
+CD,7,-0.009219,0,6
+MODZ shared only,1,0.222907,6,0
+CD shared only,6,-0.152068,0,5
+MODZ without shared,5,0.024263,2,3
+CD without shared,6,0.001142,0,3
+MODZ remainder + CD shared,6,0.013735,1,3
+CD remainder + MODZ shared,1,0.065947,6,0

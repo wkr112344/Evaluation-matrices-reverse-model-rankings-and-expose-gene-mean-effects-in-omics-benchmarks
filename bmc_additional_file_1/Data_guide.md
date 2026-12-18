@@ -2,7 +2,7 @@
 
 Reference signature construction reverses model rankings in a LINCS perturbation prediction benchmark
 
-The archive contains the numbered tables in 53 files in csv/ and 7 record-level, audit or list files in detail/. Table labels retain the source numbering for reproducibility and therefore are not consecutive. See Supplementary_table_index.md for the 20 thematic groups. See Table_notes.md for what each table measures. The later supplementary tables use the original scores or public source files as inputs.
+The archive contains the numbered tables in 53 files in csv/ and 13 record-level, audit or list files in detail/. Table labels retain the source numbering for reproducibility and therefore are not consecutive. See Supplementary_table_index.md for the 21 thematic groups. See Table_notes.md for what each table measures. The later supplementary tables use the original scores or public source files as inputs.
 
 ## Reading conventions
 
@@ -33,6 +33,7 @@ The numeric prefix in a detail filename identifies the numbered table or figure 
 | `csv/Supplementary Material - S36_record_restrictions.csv` | Table S36 | 28 |
 | `csv/Supplementary Material - S36b_record_restriction_contrasts.csv` | Table S36 companion | 63 |
 | `detail/Supplementary Material - S36_prefilter_drugs.csv` | Table S36 companion: drug list for the prefilter sensitivity set | 1,391 |
+| `detail/Supplementary Material - S26_per_row_pearson.csv` | Table S26: per-record correlations used for S36 exclusions | 7,170 |
 | `csv/Supplementary Material - S38_g2cp_holdout_drug_classes.csv` | Table S38 | 192 |
 | `csv/Supplementary Material - S39_seven_model_pair_classes.csv` | Table S39 | 21 |
 | `csv/Supplementary Material - S40_lincs_record_geometry.csv` | Table S40 | 11,275 |
@@ -74,9 +75,14 @@ The numeric prefix in a detail filename identifies the numbered table or figure 
 | `csv/Supplementary Material - S57_benchmark_target_per_record.csv` | Table S57 | 25,221 |
 | `csv/Supplementary Material - S57b_benchmark_target_model_scores.csv` | Table S57b | 7 |
 | `csv/Supplementary Material - S57c_benchmark_target_pairwise_contrasts.csv` | Table S57c | 21 |
-| `csv/Supplementary Material - S58_cd_full_matrix_sensitivity.csv` | Table S58 | 21 |
+| `csv/Supplementary Material - S58_cd_full_matrix_sensitivity.csv` | Table S58 | 22 |
+| `detail/Supplementary Material - S58_CD_integrity_manifest.csv` | Table S58: CD source, sizes and checksums | 26 |
+| `detail/Supplementary Material - S58_full_model_scores.csv` | Table S58: model scores and ranks before/after complete-matrix reanalysis | 56 |
+| `detail/Supplementary Material - S58_full_pairwise_contrasts.csv` | Table S58: 21 pairwise contrasts with simultaneous intervals on the complete matrix | 21 |
+| `detail/Supplementary Material - S58_CD_repair_log.txt` | Table S58: byte-repair log and validation | 70 |
 | `detail/Supplementary Material - S57_target_runs.csv` | Table S57: model/run provenance | 35 |
 | `detail/Supplementary Material - S43_signature_identifiers.csv` | Table S43 | 31,008 |
+| `detail/Supplementary Material - S43_signature_identifiers_frozen.csv` | Table S58: archived frozen-subset `dcic_readable` mask for the S43 signatures (30,647 readable; 11,236 pairs) | 31,008 |
 | `detail/Supplementary Material - S45_gse92742_signature_identifiers.csv` | Table S45 | 19,916 |
 
 ## Fields by file
@@ -160,7 +166,7 @@ One row per test record shared with the aligned evaluation matrices, for the sev
 
 **csv/Supplementary Material - S36b_record_restriction_contrasts.csv**
 
-`subset`, `n_records_per_model`, `n_drugs`, `critical_value`, `beta2020_leader`, `comparator`, `beta2020_difference`, `beta2020_lo95`, `beta2020_hi95`, `dcic2021_difference`, `dcic2021_lo95`, `dcic2021_hi95`, `point_order_reversed`, `evidence_class`. Subsets are exclude_NPC, exclude_prefilter_drugs and exclude_NPC_and_prefilter_drugs; 21 pairs each.
+`subset`, `n_records_per_model`, `n_drugs`, `critical_value`, `beta2020_leader`, `comparator`, `beta2020_difference`, `beta2020_lo95`, `beta2020_hi95`, `dcic2021_difference`, `dcic2021_lo95`, `dcic2021_hi95`, `point_order_reversed`, `evidence_class`. Subsets are exclude_NPC, exclude_S26_drugs and exclude_NPC_and_S26_drugs; 21 pairs each.
 
 
 **csv/Supplementary Material - S38_g2cp_holdout_drug_classes.csv**
@@ -211,10 +217,22 @@ One row per test record shared with the aligned evaluation matrices, for the sev
 
 **detail/Supplementary Material - S57_target_runs.csv** `model`, `fold`, `run_id`, `training_seed`, `target_space`, `n_records`, `prediction_sha256`, `ground_truth_sha256`, `prediction_original_name`, `ground_truth_original_name`.
 
+**csv/Supplementary Material - S58_cd_full_matrix_sensitivity.csv** `comparison`, `record_set`, `dataset` (frozen or full_matrix), `n_pairs`, `n_drugs`, `metric`, `value`, `lo95`, `hi95`. Summary rows comparing the complete-matrix reanalysis with the earlier frozen subset: S43 and S44b rows use the G2CP pair counts (11,236/11,274 pairs; 1027/1033 holdout pairs; 2,037/192 drugs), and S48 and S48c rows use the seven-model record counts (3,569/3,602 records; 686 drugs).
+
+**detail/Supplementary Material - S58_CD_integrity_manifest.csv** `key`, `value`. Public URL, byte length, HDF5 shape/chunks, local copy paths, repaired MD5/SHA256, the two repaired byte ranges, and validation totals.
+
+**detail/Supplementary Material - S58_CD_repair_log.txt** Plain-text repair record: failing row blocks and chunk/byte ranges, downloaded spans, checksum values, full-file byte comparison, band scan and signature/pair coverage.
+
+**detail/Supplementary Material - S58_full_model_scores.csv** `model`, `reference` (beta2020, rebuilt_MODZ, GSE92742_MODZ, rebuilt_CD_only_change, dcic2021, mixture_t0.25, mixture_t0.5, mixture_t0.75), `frozen_mean`, `full_mean`, `frozen_rank`, `full_rank`. 56 rows (7 models × 8 references).
+
+**detail/Supplementary Material - S58_full_pairwise_contrasts.csv** Same columns as csv/Supplementary Material - S48_seven_model_single_step_pairs.csv: the 21 pairwise contrasts and simultaneous 95% intervals on the complete matrix for each reference and mixture, plus the three class columns.
+
+The 11,275-row reconstructed dcic2021 matrix averages the readable CD signatures of every pair; the one pair with six signatures lacking CD identifiers still has readable signatures. The S43 detail file records the complete-matrix flags (31,002 readable, 6 not); the `_frozen.csv` companion records the earlier frozen-subset flags (30,647 readable) used only for Table S58. Complete-pair analyses (S43, S48, S48c) additionally require every selected signature to have a CD counterpart and therefore use 11,274 pairs / 3,602 seven-model records. Validate the S58 records with `python code/seven_single_step/reproduce_S58.py --af1-root .`.
+
 **csv/Supplementary Material - S53_sciplex3_construction_test.csv** `subset` (all doses or 10 μM), `algorithm`, `comparison`, `cd_shrinkage`, `quantity` (shared_cos; SHARED and TRANSFER scores; their difference), `estimate`, `lo95`, `hi95`, `records`, `drugs`.
 
-S51 and S52 use 3,462 records in 12 cell lines with at least 20 records (seven models) and 11,158 G2CP pairs in 52 cell lines. S53 uses sci-Plex3 (GEO GSM4150378), 24 h, 970 landmark genes. All post hoc; 2,000 drug resamples, seed 20261216.
+S51 and S52 use 3,492 records in 12 cell lines with at least 20 records (seven models) and 11,196 G2CP pairs in 52 cell lines. S53 uses sci-Plex3 (GEO GSM4150378), 24 h, 970 landmark genes. All post hoc; 2,000 drug resamples, seed 20261216.
 
 ## Additional sensitivity analyses
 
-S48c reports the simultaneous interval families. S51e adds GSE92742 on the same records as S51. S51f gives bootstrap intervals for the exchange gains in S51b. S52c repeats the signature search with 24 h, 10 uM signatures only. S56a and S56b examine reversals by cell line and score-gap changes among the other six models. S53b excludes all doses of the target compound when computing the shared response. S54 restricts the eligible records. S55 instead keeps all 3,569 reconstructed records and varies the signatures used for each reference. Filter S55 by part before analysis. The two summary rows give the classifications, seven ranks rows give model means and ranks, and 21 contrasts rows give signed pairwise differences with simultaneous intervals. Blank fields are inapplicable to that part. S57–S57c score each archived model against its archived benchmark target and the two LINCS references on the same 3,603 records. `r_sdst_canonical` gives the common-scale sensitivity using the canonical target for every model.
+S48c reports the simultaneous interval families. S51e adds GSE92742 on the same records as S51. S51f gives bootstrap intervals for the exchange gains in S51b. S52c repeats the signature search with 24 h, 10 uM signatures only. S56a and S56b examine reversals by cell line and score-gap changes among the other six models. S53b excludes all doses of the target compound when computing the shared response. S54 restricts the eligible records. S55 instead keeps all 3,602 reconstructed records and varies the signatures used for each reference. Filter S55 by part before analysis. The two summary rows give the classifications, seven ranks rows give model means and ranks, and 21 contrasts rows give signed pairwise differences with simultaneous intervals. Blank fields are inapplicable to that part. S57–S57c score each archived model against its archived benchmark target and the two LINCS references on the same 3,603 records. `r_sdst_canonical` gives the common-scale sensitivity using the canonical target for every model.

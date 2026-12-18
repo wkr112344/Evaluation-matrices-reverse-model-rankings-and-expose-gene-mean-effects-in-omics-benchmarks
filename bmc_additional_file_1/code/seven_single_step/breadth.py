@@ -43,7 +43,7 @@ def main():
     assert f.notna().all().all()
     strict=f.dcic_readable & f.matched & f.relation.eq('identical')
     panel=f.dcic_readable & (f.dcic_readable.groupby(level='cell').transform('sum')>=20)
-    assert strict.sum()==590 and panel.sum()==3462
+    assert strict.sum()==590 and panel.sum()==3492
     ids=b.index.get_level_values('drug').unique().sort_values()
     pairs=list(combinations(models,2))
     ia,ib=np.array([(models.index(x),models.index(y)) for x,y in pairs]).T

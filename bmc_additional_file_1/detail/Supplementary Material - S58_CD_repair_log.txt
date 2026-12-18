@@ -1,0 +1,70 @@
+CD matrix integrity check and repair log (cp_coeff_mat.gctx)
+================================================================
+
+1. Object
+- Source: https://lincs-dcic.s3.amazonaws.com/LINCS-sigs-2021/gctx/cd-coefficient/cp_coeff_mat.gctx
+- Published object length: 36,084,518,760 bytes; Last-Modified: 2023-10-10.
+- Local initial copy: E:\_移出_原始矩阵_20261214\cp_coeff_mat.gctx (36,084,518,760 bytes).
+- HDF5 dataset: 0/DATA/0/matrix, shape 718157 x 12327, chunks 2805 x 49
+  (257 row blocks x 252 column chunks = 64,764 chunks).
+
+2. Failure in the initial local copy
+- h5py raised OSError: "wrong B-tree signature" when reading 114 chunks in
+  three 2,805-row blocks (row numbers are HDF5 dataset rows, not byte offsets):
+
+  block  rows            bad chunks  column-chunk indices (49 columns each)  byte range of bad chunks
+  4      11,220–14,024   57          18–74   (cols 882–3,674)                 565,311,800–572,651,832
+  10     28,050–30,854   36          216–251 (cols 10,584–12,347)           1,504,793,184–1,512,198,752
+  11     30,855–33,659   21          0–20    (cols 0–1,028)                  1,519,473,248–1,526,878,816
+
+- Evaluation signatures fell only in block 4 (232 signatures, 29 pairs) and block 11
+  (123 signatures, 20 pairs; 11 pairs touch both), 355 signatures from 38 pairs.
+
+3. Repair applied to a copy (original untouched)
+- Two contiguous byte spans covering all bad chunks were fetched with HTTP Range
+  requests from the public S3 object (DNS workaround: --resolve lincs-dcic.s3.amazonaws.com:443:54.231.128.1):
+  span A: offset 564,132,152  length 31,340,076
+  span B: offset 1,504,334,432 length 31,340,076
+  Total downloaded: 62,680,152 bytes.
+- The initial local file was copied to _cd_repaired\cp_coeff_mat.gctx and the two spans
+  were written at the offsets above.
+- Repaired file size: 36,084,518,760 bytes.
+  MD5    5015a9c2dd48c99367f087877a6f5df1
+  SHA256 1b8de78bff65654f7d1236c4e569b7c84c787e437a91c5065b6059afeaacfe90
+
+4. Verification
+- Downloaded spans equal the bytes written into the repaired copy (span A and B: True).
+- Full-file byte comparison of original vs repaired (64 MiB blocks over all 36,084,518,760 bytes):
+  bytes differing within span A: 7,213,034
+  bytes differing within span B: 14,334,658
+  differing bytes outside the two spans: 0.
+- Band-by-band h5py read of the repaired copy: 257 of 257 row blocks read; 0 errors
+  (64,764 of 64,764 chunks readable).
+- Signature extraction from the repaired copy: 31,008 signatures; 31,002 have a CD counterpart
+  (the six signatures lacking a counterpart belong to THP1 / BRD-K81418486, pair row 9565).
+- Pair coverage: 11,274 of 11,275 pairs have a CD counterpart for every selected signature.
+
+5. Relation to frozen vectors and table S58
+- A pair-level dcic2021 vector was rebuilt for all 11,275 pairs by averaging the readable CD
+  signatures of each pair (11,275 rows; no missing rows). Compared with the frozen 11,275 x 978
+  dcic2021 matrix used in the main analyses, max |difference| = 1.64e-8 (float32 rounding level).
+  The one pair lacking six signature identifiers (row 9565) still has readable signatures and
+  therefore contributes to this 11,275-row check; the S43/S48 complete-pair analyses additionally
+  require that every selected signature has a CD counterpart and accordingly use 11,274 pairs
+  (3,602 of 3,603 seven-model records).
+- Full-matrix reanalysis of S43, S44b, S48, S48b and S48c is summarised in:
+  csv/Supplementary Material - S58_cd_full_matrix_sensitivity.csv,
+  detail/Supplementary Material - S58_full_model_scores.csv,
+  detail/Supplementary Material - S58_full_pairwise_contrasts.csv,
+  detail/Supplementary Material - S58_CD_integrity_manifest.csv.
+- Repaired-matrix extraction inputs are produced by code/single_step/extract_signatures.py.
+  code/seven_single_step/reproduce_S58.py validates the checksum, optional band readability and
+  S58 summary rows against the archive tables.
+
+6. Files used
+- Downloaded spans: _cd_fix/spanA.bin, spanB.bin (31,340,076 bytes each).
+- Repaired copy: _cd_repaired/cp_coeff_mat.gctx.
+- Repaired-copy extraction: _cd_review/extract_full/ (eval_signatures.csv; sig_beta2020_modz_978.npy;
+  sig_dcic2021_cd_978.npy; Y_gse92742_11275x978.npy).
+- Reanalysis outputs: _cd_review/full_review/ (S43, S44, S44b), _cd_review/seven_full/ (S48/S48b/S48c,
+  S49/S49b, S50, S51..., S52..., S54-S56).

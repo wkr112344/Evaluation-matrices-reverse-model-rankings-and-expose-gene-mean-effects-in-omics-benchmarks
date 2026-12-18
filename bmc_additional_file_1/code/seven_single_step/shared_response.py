@@ -1,6 +1,6 @@
 """Why does MODZ->CD reorder models? Split each reference profile into the response shared by the other drugs in the
 same cell line (leave-one-out mean of unit profiles, s) and the remainder (e = r - s). Swap components between MODZ
-and CD and rescore: seven published predictors (3,462 records in cells with >=20 records) and the two G2CP versions."""
+and CD and rescore: seven published predictors (3,492 records in cells with >=20 records) and the two G2CP versions."""
 import os, numpy as np,pandas as pd
 from pathlib import Path
 O=Path(os.environ.get("SEVEN_SS_OUT","seven_single_step_out")); O.mkdir(exist_ok=True); SS=Path(os.environ["SINGLE_STEP_OUT"]); S=Path(os.environ["REPO_SOURCE_DATA"])

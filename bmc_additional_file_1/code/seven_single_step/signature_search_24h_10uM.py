@@ -1,5 +1,5 @@
 """Table S52c: signature search with libraries rebuilt from signatures at 24 h and 10 uM only.
-Same 3,462 records and 12 cell lines as S52. Each library profile and each benchmark reference uses only the matched
+Same 3,492 records and 12 cell lines as S52. Each library profile and each benchmark reference uses only the matched
 signatures of that record; records without a matched signature drop out of that arm. The all-signature arm reproduces
 S52b. Drug bootstrap (2,000, seed 20261216) for score-retrieval Spearman and the hit-rate gap of the first choice.
 Run after extract.py; needs SINGLE_STEP_OUT."""
@@ -20,7 +20,7 @@ def pm(X,msk):
 vc=ids.cell.map(ids.cell.value_counts()).values>=20
 ids=ids[vc].reset_index(drop=True); P={a:b[vc] for a,b in P.items()}
 cov=np.bincount(pos[mt],minlength=len(rows))[vc]>0
-assert len(ids)==3462 and ids.cell.nunique()==12
+assert len(ids)==3492 and ids.cell.nunique()==12
 S52B=next((Path(__file__).resolve().parents[2]/"csv").glob("* - S52b_*.csv"))
 out=[];models_out=[]
 for arm,msk in [("all signatures",np.ones(len(Ms),bool)),("24 h and 10 uM only",mt)]:

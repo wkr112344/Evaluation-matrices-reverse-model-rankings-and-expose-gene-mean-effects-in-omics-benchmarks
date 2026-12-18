@@ -1,9 +1,9 @@
 cff-version: 1.2.0
 title: "Reference signature construction reverses model rankings in a LINCS perturbation prediction benchmark"
-message: "If you use this code or data, please cite the article and this snapshot. The manuscript has been submitted to BMC Genomics; Tables S1-S55 are in bmc_additional_file_1/."
+message: "If you use this code or data, please cite the article and this snapshot. The manuscript has been submitted to BMC Genomics; Tables S1-S58 are in bmc_additional_file_1/."
 type: software
-version: "1.1.0"
-date-released: "2026-12-17"
+version: "1.2.0"
+date-released: "2026-12-19"
 url: "https://github.com/wkr112344/Evaluation-matrices-reverse-model-rankings-and-expose-gene-mean-effects-in-omics-benchmarks"
 repository-code: "https://github.com/wkr112344/Evaluation-matrices-reverse-model-rankings-and-expose-gene-mean-effects-in-omics-benchmarks"
 authors:

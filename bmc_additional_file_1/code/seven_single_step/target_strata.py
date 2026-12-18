@@ -1,5 +1,5 @@
 """Does proximity of the training target to MODZ explain the seven-model reversal?
-Stratify the 3,569 records by delta = r(target, MODZ) - r(target, CD); within each stratum score the fixed predictions
+Stratify the 3,602 records by delta = r(target, MODZ) - r(target, CD); within each stratum score the fixed predictions
 against the rebuilt MODZ mean and the rebuilt CD mean (only change). Also score against the benchmark target itself.
 Drug-mean leads of MultiDCP over each model, paired drug bootstrap 2,000 (seed 20261216)."""
 import os, zipfile,io,numpy as np,pandas as pd

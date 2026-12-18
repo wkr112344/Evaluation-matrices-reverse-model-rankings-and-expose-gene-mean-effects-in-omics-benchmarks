@@ -1,5 +1,5 @@
 record_set,reference,mean_cos_with_shared,lo95,hi95
-seven_model_records,MODZ,0.288828,0.28255,0.295185
-seven_model_records,CD,0.024296,0.018013,0.030721
-g2cp_pairs,MODZ,0.231751,0.228362,0.235485
-g2cp_pairs,CD,0.01827,0.014931,0.02151
+seven_model_records,MODZ,0.289317,0.282772,0.295788
+seven_model_records,CD,0.02462,0.018189,0.031046
+g2cp_pairs,MODZ,0.231772,0.228283,0.235459
+g2cp_pairs,CD,0.018258,0.014917,0.021455
