@@ -77,7 +77,7 @@ def verify(af1, repaired=None, scan=False):
         assert set(sel[sel.record_set == 'all_readable']['n_drugs']) == {2037}
         assert set(sel[sel.record_set == 'adaptation_holdout']['n_drugs']) == {192}
 
-    # S43 arms table: complete-matrix full values
+    # S43 arms table: repaired-matrix values
     s43 = read(af1, 'csv', 'S43_')
     a0 = s43[(s43.record_set == 'all_readable') & s43.arm.str.startswith('A0 ')].iloc[0]
     a1 = s43[(s43.record_set == 'all_readable') & s43.arm.str.startswith('A1 ')].iloc[0]

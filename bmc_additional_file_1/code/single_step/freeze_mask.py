@@ -1,10 +1,10 @@
 """Build the input directory for the earlier frozen-subset analyses (Table S58).
 
-The complete matrix (S43 detail) carries 31,002 readable signatures over 11,274 of
+The repaired matrix (S43 detail) carries 31,002 readable signatures over 11,274 of
 11,275 pairs. The earlier frozen subset keeps the archived eligibility flags: 30,647
 readable signatures over 11,236 pairs. This script reads the archived frozen mask
 (Supplementary Material - S43_signature_identifiers_frozen.csv) and applies it to an
-extraction of the complete repaired matrix. It does not change the complete-matrix
+extraction of the repaired matrix. It does not change the repaired-matrix
 workflow and asserts both sets of counts.
 """
 import sys, shutil
@@ -32,7 +32,7 @@ def main(root, src, dest):
         np.testing.assert_allclose(frozen[col].to_numpy(), full[col].to_numpy(), rtol=0, atol=1e-9)
         np.testing.assert_allclose(full[col].to_numpy(), d[col].to_numpy(), rtol=0, atol=1e-9)
     used = frozen.dcic_readable.to_numpy()
-    assert not (used & ~full.dcic_readable.to_numpy()).any(), 'Frozen mask is not a subset of the complete-matrix mask.'
+    assert not (used & ~full.dcic_readable.to_numpy()).any(), 'Frozen mask is not a subset of the repaired-matrix mask.'
     assert d.dcic_readable.to_numpy()[used].all(), 'Current input is missing rows required for exact replication.'
     d['dcic_readable'] = used
     assert int(d.groupby('row').dcic_readable.all().sum()) == FROZEN_PAIRS

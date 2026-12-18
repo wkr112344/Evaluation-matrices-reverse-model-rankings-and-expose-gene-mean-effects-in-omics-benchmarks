@@ -77,8 +77,8 @@ The numeric prefix in a detail filename identifies the numbered table or figure 
 | `csv/Supplementary Material - S57c_benchmark_target_pairwise_contrasts.csv` | Table S57c | 21 |
 | `csv/Supplementary Material - S58_cd_full_matrix_sensitivity.csv` | Table S58 | 22 |
 | `detail/Supplementary Material - S58_CD_integrity_manifest.csv` | Table S58: CD source, sizes and checksums | 26 |
-| `detail/Supplementary Material - S58_full_model_scores.csv` | Table S58: model scores and ranks before/after complete-matrix reanalysis | 56 |
-| `detail/Supplementary Material - S58_full_pairwise_contrasts.csv` | Table S58: 21 pairwise contrasts with simultaneous intervals on the complete matrix | 21 |
+| `detail/Supplementary Material - S58_full_model_scores.csv` | Table S58: model scores and ranks before/after repaired-matrix reanalysis | 56 |
+| `detail/Supplementary Material - S58_full_pairwise_contrasts.csv` | Table S58: 21 pairwise contrasts with simultaneous intervals on the repaired matrix | 21 |
 | `detail/Supplementary Material - S58_CD_repair_log.txt` | Table S58: byte-repair log and validation | 70 |
 | `detail/Supplementary Material - S57_target_runs.csv` | Table S57: model/run provenance | 35 |
 | `detail/Supplementary Material - S43_signature_identifiers.csv` | Table S43 | 31,008 |
@@ -217,7 +217,7 @@ One row per test record shared with the aligned evaluation matrices, for the sev
 
 **detail/Supplementary Material - S57_target_runs.csv** `model`, `fold`, `run_id`, `training_seed`, `target_space`, `n_records`, `prediction_sha256`, `ground_truth_sha256`, `prediction_original_name`, `ground_truth_original_name`.
 
-**csv/Supplementary Material - S58_cd_full_matrix_sensitivity.csv** `comparison`, `record_set`, `dataset` (frozen or full_matrix), `n_pairs`, `n_drugs`, `metric`, `value`, `lo95`, `hi95`. Summary rows comparing the complete-matrix reanalysis with the earlier frozen subset: S43 and S44b rows use the G2CP pair counts (11,236/11,274 pairs; 1027/1033 holdout pairs; 2,037/192 drugs), and S48 and S48c rows use the seven-model record counts (3,569/3,602 records; 686 drugs).
+**csv/Supplementary Material - S58_cd_full_matrix_sensitivity.csv** `comparison`, `record_set`, `dataset` (frozen or full_matrix), `n_pairs`, `n_drugs`, `metric`, `value`, `lo95`, `hi95`. Summary rows comparing the repaired-matrix reanalysis with the earlier frozen subset (dataset full_matrix denotes the repaired matrix): S43 and S44b rows use the G2CP pair counts (11,236/11,274 pairs; 1027/1033 holdout pairs; 2,037/192 drugs), and S48 and S48c rows use the seven-model record counts (3,569/3,602 records; 686 drugs).
 
 **detail/Supplementary Material - S58_CD_integrity_manifest.csv** `key`, `value`. Public URL, byte length, HDF5 shape/chunks, local copy paths, repaired MD5/SHA256, the two repaired byte ranges, and validation totals.
 
@@ -225,9 +225,9 @@ One row per test record shared with the aligned evaluation matrices, for the sev
 
 **detail/Supplementary Material - S58_full_model_scores.csv** `model`, `reference` (beta2020, rebuilt_MODZ, GSE92742_MODZ, rebuilt_CD_only_change, dcic2021, mixture_t0.25, mixture_t0.5, mixture_t0.75), `frozen_mean`, `full_mean`, `frozen_rank`, `full_rank`. 56 rows (7 models × 8 references).
 
-**detail/Supplementary Material - S58_full_pairwise_contrasts.csv** Same columns as csv/Supplementary Material - S48_seven_model_single_step_pairs.csv: the 21 pairwise contrasts and simultaneous 95% intervals on the complete matrix for each reference and mixture, plus the three class columns.
+**detail/Supplementary Material - S58_full_pairwise_contrasts.csv** Same columns as csv/Supplementary Material - S48_seven_model_single_step_pairs.csv: the 21 pairwise contrasts and simultaneous 95% intervals on the repaired matrix for each reference and mixture, plus the three class columns.
 
-The 11,275-row reconstructed dcic2021 matrix averages the readable CD signatures of every pair; the one pair with six signatures lacking CD identifiers still has readable signatures. The S43 detail file records the complete-matrix flags (31,002 readable, 6 not); the `_frozen.csv` companion records the earlier frozen-subset flags (30,647 readable) used only for Table S58. Complete-pair analyses (S43, S48, S48c) additionally require every selected signature to have a CD counterpart and therefore use 11,274 pairs / 3,602 seven-model records. Validate the S58 records with `python code/seven_single_step/reproduce_S58.py --af1-root .`.
+The 11,275-row reconstructed dcic2021 matrix averages the readable CD signatures of every pair; the one pair with six signatures lacking CD identifiers still has readable signatures. The S43 detail file records the repaired-matrix flags (31,002 readable, 6 not); the `_frozen.csv` companion records the earlier frozen-subset flags (30,647 readable) used only for Table S58. Complete-pair analyses (S43, S48, S48c) additionally require every selected signature to have a CD counterpart and therefore use 11,274 pairs / 3,602 seven-model records. Validate the S58 records with `python code/seven_single_step/reproduce_S58.py --af1-root .`.
 
 **csv/Supplementary Material - S53_sciplex3_construction_test.csv** `subset` (all doses or 10 μM), `algorithm`, `comparison`, `cd_shrinkage`, `quantity` (shared_cos; SHARED and TRANSFER scores; their difference), `estimate`, `lo95`, `hi95`, `records`, `drugs`.
 

@@ -1,7 +1,7 @@
 # Reference signature construction reverses model rankings in a LINCS perturbation prediction benchmark
 
 > **Current submission: BMC Genomics, 19 December 2026 (v17).** Start at [MANUSCRIPT_MAP.md](MANUSCRIPT_MAP.md).
-> The submission snapshot is tag `bmc-genomics-submission-v17`. The earlier tag `bmc-genomics-submission-20261217` is retained for traceability.
+> The submission snapshot is tag `bmc-genomics-submission-v18`. The earlier tag `bmc-genomics-submission-20261217` is retained for traceability.
 > The repository URL retains the earlier title slug; renaming it would break the citation in the manuscript.
 
 Reproducibility package for the manuscript submitted to BMC Genomics (Research article, Transcriptomic Methods). It contains the analysis and figure-build code, frozen predictions and reference matrices, and the numbered supplementary files. An earlier version was submitted to GigaScience.
@@ -19,12 +19,12 @@ Reproducibility package for the manuscript submitted to BMC Genomics (Research a
 
 ## Submission snapshots
 
-The state used for the submitted manuscript is the snapshot tagged **`bmc-genomics-submission-v17`**:
+The state used for the submitted manuscript is the snapshot tagged **`bmc-genomics-submission-v18`**:
 
 ```bash
 git clone https://github.com/wkr112344/Evaluation-matrices-reverse-model-rankings-and-expose-gene-mean-effects-in-omics-benchmarks.git
 cd Evaluation-matrices-reverse-model-rankings-and-expose-gene-mean-effects-in-omics-benchmarks
-git checkout bmc-genomics-submission-v17
+git checkout bmc-genomics-submission-v18
 ```
 
 The earlier GigaScience submission snapshot is kept as tag `gigascience-submission-20261209` for traceability. `CITATION.cff` names this repository, and the manuscript cites it by URL.
@@ -117,7 +117,7 @@ Nothing in this package points at a particular machine. Scripts that read files 
   title={Reference signature construction reverses model rankings in a LINCS perturbation prediction benchmark},
   author={Wei, Kairui and Wang, Yayu and Ren, Jiayi and Zhan, Lijing and Qi, Canyang and Li, Shuyi and Aishan, Muladili and Yu, Guanglei and Bi, Xuehua},
   year={2026},
-  howpublished={Reproduction snapshot, tag bmc-genomics-submission-v17}
+  howpublished={Reproduction snapshot, tag bmc-genomics-submission-v18}
 }
 ```
 

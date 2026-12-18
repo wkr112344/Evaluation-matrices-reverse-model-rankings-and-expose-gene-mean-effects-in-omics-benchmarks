@@ -26,6 +26,6 @@ The 21 thematic groups below organize the 53 machine-readable CSV files. For eac
 | Shared response and component exchange | S51f | S51, S51b, S51c, S51d, S51e | Shared-response scores, centering, exchange gains and intervals. |
 | Drug retrieval and ranking | S52b | S52, S52c | Drug hit rates, selection by correlation and dose/time sensitivity. |
 | sci-Plex3 comparison groups | S53 | S53b | Independent screen, construction and exclusion of all target-compound doses. |
-| CD matrix integrity and full-matrix sensitivity | S58 | — | Byte-level repair of the three unreadable CD blocks (two affected byte ranges), checksum verification and complete-matrix reanalysis of S43, S44b and S48/S48b/S48c; integrity manifest, repair log and full model/pairwise tables are in detail/. |
+| CD matrix integrity and repaired-matrix sensitivity | S58 | — | Byte-level repair of the two evaluation-relevant unreadable CD blocks (the middle block was not modified), checksum verification and repaired-matrix reanalysis of S43, S44b and S48/S48b/S48c; integrity manifest, repair log and full model/pairwise tables are in detail/. |
 
 The companion files for S23, S36, S43, S45, S57 and S58 are in detail/. Figure-data files are in figure_data/.
