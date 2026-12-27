@@ -10,7 +10,11 @@ idx=pd.read_csv(S/"frozen_prediction_matrices/frozen_perrow_three_metrics.csv",u
 Yb=np.load(S/"lincs_reference_matrices/Y_beta2020_11275x978.npy").astype(float); Yd=np.load(S/"lincs_reference_matrices/Y_dcic2021_11275x978.npy").astype(float)
 pr=lambda x,y:((x-x.mean(1,keepdims=True))*(y-y.mean(1,keepdims=True))).sum(1)/np.sqrt(((x-x.mean(1,keepdims=True))**2).sum(1)*((y-y.mean(1,keepdims=True))**2).sum(1))
 s31=pd.read_csv(next(S1.glob("* - S31_*.csv")))
-runs=sorted(r for r in a.run_id.unique() if "_Full_split131419_" in r)
+run_index=pd.read_csv(io.BytesIO(z.read('benchmark_predictions/run_index.csv')))
+primary=run_index.cohorts.fillna('').str.split('|').apply(lambda groups:'primary' in groups)
+selected=run_index[primary & (run_index.condition=='Full') & (run_index.split_seed==131419) & run_index.model.isin(s31.model.unique())]
+assert len(selected)==35 and selected.groupby(['model','fold']).size().eq(1).all()
+runs=sorted(selected.run_id)
 ld=lambda run,role:z.read(a[(a.run_id==run)&(a.role==role)].path.iloc[0])
 out={}
 for run in runs:
@@ -27,7 +31,7 @@ for run in runs:
 keep=[]
 for (m,seed),L in out.items():
     n=sum(x[2] for x in L); err=np.nanmax([x[3] for x in L])
-    if n==0 or err>1e-6: print("skip (not the S31 run)",m,seed,n,err); continue
+    assert n==3603 and err<1e-6, (m,seed,n,err)
     R=pd.concat([x[0] for x in L]); P=np.concatenate([x[1] for x in L])
     assert R.row.is_unique, (m,"dup rows")
     o=np.argsort(R.row.values); R=R.iloc[o]; P=P[o]

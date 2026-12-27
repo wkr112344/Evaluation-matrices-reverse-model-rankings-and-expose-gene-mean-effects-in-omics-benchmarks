@@ -2,7 +2,7 @@
 
 Reference signature construction reverses model rankings in a LINCS perturbation prediction benchmark
 
-The archive contains the numbered tables in 53 files in csv/ and 13 record-level, audit or list files in detail/. Table labels retain the source numbering for reproducibility and therefore are not consecutive. See Supplementary_table_index.md for the 21 thematic groups. See Table_notes.md for what each table measures. The later supplementary tables use the original scores or public source files as inputs.
+The archive contains the numbered tables in 53 files in csv/ and 15 record-level, audit or list files in detail/. Table labels retain the source numbering for reproducibility and therefore are not consecutive. See Supplementary_table_index.md for the 21 thematic groups. See Table_notes.md for what each table measures. The later supplementary tables use the original scores or public source files as inputs.
 
 ## Reading conventions
 
@@ -83,6 +83,9 @@ The numeric prefix in a detail filename identifies the numbered table or figure 
 | `detail/Supplementary Material - S43_signature_identifiers.csv` | Table S43 | 31,008 |
 | `detail/Supplementary Material - S43_signature_identifiers_frozen.csv` | Table S58: archived frozen-subset `dcic_readable` mask for the S43 signatures (30,647 readable; 11,236 pairs) | 31,008 |
 | `detail/Supplementary Material - S45_gse92742_signature_identifiers.csv` | Table S45 | 19,916 |
+| `detail/Supplementary Material - S50_target_correlations.csv` | Table S50 | 3,602 |
+| `detail/Supplementary Material - S52_retrieval_records.csv` | Table S52 | 48,888 |
+| `detail/Supplementary Material - S55_record_scores.csv` | Table S55 | 25,214 |
 
 ## Fields by file
 
@@ -213,6 +216,12 @@ One row per test record shared with the aligned evaluation matrices, for the sev
 **csv/Supplementary Material - S57b_benchmark_target_model_scores.csv** `model`, `r_sdst_mean`, `r_sdst_lo95`, `r_sdst_hi95`, `r_sdst_rank`, `r_sdst_canonical_*`, `r_modz_*`, `r_cd_*`, `n_records`, `n_drugs`. Drug-weighted mean Pearson correlations over 686 drugs, with marginal 95% percentile intervals and ranks.
 
 **csv/Supplementary Material - S57c_benchmark_target_pairwise_contrasts.csv** `model_A`, `model_B`; for `r_sdst`, `r_modz` and `r_cd`: `*_A_minus_B`, `*_lo95_simultaneous`, `*_hi95_simultaneous`, `*_sign_simultaneous`, `*_lo95_marginal`, `*_hi95_marginal`; plus `flip_sdst_vs_modz` and `flip_sdst_vs_cd`. Simultaneous intervals cover 63 contrasts (21 pairs × three primary endpoints).
+
+**detail/Supplementary Material - S50_target_correlations.csv** `fold`, `sample_id`, `cell`, `drug`, `r_target_MODZ`, `r_target_CD`, `delta`. Target correlations with rebuilt references; delta = r_target_MODZ − r_target_CD.
+
+**detail/Supplementary Material - S52_retrieval_records.csv** `fold`, `sample_id`, `cell`, `drug`, `model`, `library`, `candidates`, `rank`, `tied_others`, `hit_top5pct`. One-based rank counts strictly higher scores plus one. tied_others excludes the correct drug. hit_top5pct = 1 if (rank − 1)/(candidates − 1) ≤ 0.05.
+
+**detail/Supplementary Material - S55_record_scores.csv** `fold`, `sample_id`, `cell`, `drug`, `n_all`, `n_matched`, `model`, `MODZ_all`, `CD_all`, `MODZ_24h10uM`, `CD_24h10uM`. Signature counts per record before and after matching and the four Pearson scores per model. Counts repeat across models.
 
 **detail/Supplementary Material - S57_target_runs.csv** `model`, `fold`, `run_id`, `training_seed`, `target_space`, `n_records`, `prediction_sha256`, `ground_truth_sha256`, `prediction_original_name`, `ground_truth_original_name`.
 

@@ -21,8 +21,12 @@ rows=ids.row.values[keep]; ids=ids[keep].reset_index(drop=True); Tg=Tg[keep]; P=
 k=M.row.isin(rows).values; pos=pd.Series(np.arange(len(rows)),index=rows)[M[k].row.values].values
 def pm(X): acc=np.zeros((len(rows),978)); np.add.at(acc,pos,X); return unit(acc)
 Rb=pm(np.load(SS/"sig_beta2020_modz_978.npy")[k].astype(float)); Rd=pm(np.load(SS/"sig_dcic2021_cd_978.npy")[k].astype(float))
-dlt=(Tg*Rb).sum(1)-(Tg*Rd).sum(1)
-print("records",len(rows),"| delta median %.3f, frac delta<=0 %.3f"%(np.median(dlt),(dlt<=0).mean()))
+target_modz=(Tg*Rb).sum(1)
+target_cd=(Tg*Rd).sum(1)
+dlt=target_modz-target_cd
+detail=ids[['fold','sample_id','cell','drug']].assign(r_target_MODZ=target_modz,r_target_CD=target_cd,delta=dlt)
+detail.to_csv(O/'S50_target_correlations.csv',index=False)
+print('records',len(detail),'medians',np.median(target_modz),np.median(target_cd),'closer to CD',sum(dlt<0),'ties',sum(dlt==0))
 rng=np.random.default_rng(20261216)
 def summarize(mask,label):
     d=ids.drug.values[mask]; dc=pd.factorize(d)[0]; nd=dc.max()+1; BI=rng.integers(0,nd,(2000,nd))
@@ -41,6 +45,6 @@ def summarize(mask,label):
     return row
 qs=np.quantile(dlt,[0,.25,.5,.75,1]); out=[summarize(np.ones(len(rows),bool),"all")]
 for j in range(4): out.append(summarize((dlt>=qs[j])&(dlt<=qs[j+1]) if j==0 else (dlt>qs[j])&(dlt<=qs[j+1]),f"delta Q{j+1}"))
-out.append(summarize(dlt<=0,"target closer to CD (delta<=0)"))
+out.append(summarize(dlt<0,"target closer to CD (delta<0)"))
 R=pd.DataFrame(out); pd.set_option("display.width",250); print(R.round(4).to_string(index=False))
 R.round(6).to_csv(O/"target_strata.csv",index=False,lineterminator="\r\n")

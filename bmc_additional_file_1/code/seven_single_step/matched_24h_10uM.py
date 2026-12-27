@@ -23,6 +23,9 @@ names=list(REF); df=pd.DataFrame({"drug":ids.drug})
 for a,Y in REF.items():
     U=unit(Y)
     for m in MODELS: df[f"{m}|{a}"]=(P[m]*U).sum(1)
+detail=ids[['fold','sample_id','cell','drug']].assign(n_all=np.bincount(pos,minlength=len(rows)),n_matched=cov)
+scores=[detail.assign(model=model,**{ref:df[f'{model}|{ref}'] for ref in names}) for model in MODELS]
+pd.concat(scores,ignore_index=True).to_csv(O/'S55_record_scores.csv',index=False)
 v=df.groupby("drug").mean(); nd=len(v)
 x=np.stack([v[[f"{m}|{a}" for m in MODELS]].to_numpy() for a in names],axis=-1)
 mu=x.mean(0); B=20000; rng=np.random.default_rng(np.random.SeedSequence([20261217,55]))

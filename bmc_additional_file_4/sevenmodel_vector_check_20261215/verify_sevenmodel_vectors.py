@@ -1,9 +1,9 @@
 """Verify the vector semantics of the seven published predictors used in S31 (and related tables).
 
-Self-contained kit: all inputs are in ./data and ./evidence next to this script.
-Run:
-    python verify_sevenmodel_vectors.py
-Exits 0 only if every check passes. No network access is used.
+Run python verify_sevenmodel_vectors.py for the six checks using the supplied data.
+For the seventh check, pass --training-dir pointing to experiments/_shared/training
+from https://github.com/baijinming97/drug-perturbation-benchmark.
+The source paths and exact file hashes are in evidence/training_shims_sha256.csv.
 """
 from __future__ import annotations
 import argparse
@@ -17,6 +17,7 @@ import pandas as pd
 HERE = Path(__file__).resolve().parent
 ap = argparse.ArgumentParser()
 ap.add_argument("--data", type=Path, default=HERE / "data")
+ap.add_argument("--training-dir", type=Path)
 args = ap.parse_args()
 D = args.data
 
@@ -54,7 +55,7 @@ assert facts["obs_fixed"]["pert_time"] == ["24.0"] and facts["obs_fixed"]["pert_
 assert facts["obs_fixed"]["pert_dose"] == ["10.0"] and facts["obs_fixed"]["pert_dose_unit"] == ["uM"]
 assert abs(facts["X_sample_range"][1] - 15.0) < 0.1 and facts["X_sample_range"][0] >= 0
 assert 1e5 < facts["median_sum_2powX_minus_1_over_500_rows"] < 1e7
-print("   -> X behaves like log2(raw counts + 1) per well (ceiling 15); not library-size normalised, not a z-score signature")
+print("   X and X_ctl: preprocessed treated and matched control expression profiles")
 sym = (D / "h5ad_var_gene_symbol_978.txt").read_text().splitlines()
 gm = json.loads((D / "gene_order_landmarks_978.json").read_text())
 assert len(sym) == 978 and sym == gm["landmark_symbols"]
@@ -83,11 +84,11 @@ rr = np.array([np.corrcoef(P[i], G[i])[0, 1] for i in range(len(P))])
 print("   slice per-record r(prediction, ground truth): mean %.4f (full array value in stats: %.4f)"
       % (rr.mean(), st["mean_per_record_pearson_prediction_vs_ground_truth"]))
 assert 0.30 < rr.mean() < 0.46
-print("PASS  prediction is on the difference scale (mean ~0, sd ~0.8), while the matched control is absolute log-expression (~8.4).")
+print("PASS  prediction is on the difference scale (mean ~0, sd ~0.8), while the matched control is on the supplied expression scale (~8.4).")
 print("      A score against beta2020/dcic2021 therefore correlates a predicted post-minus-control difference with each reference.")
 
 # ---------------------------------------------------------------- 4
-show("4/7  S31 was computed from these delivered arrays: exact recomputation for DeepCE records")
+show("4/7  Compare archived DeepCE scores with the 719 stored recomputations")
 chk = pd.read_csv(D / "S31_DeepCE_recompute_719_records.csv")
 print("   records replicated: %d;  max |recomputed - S31| beta2020 = %.2e, dcic2021 = %.2e"
       % (len(chk), chk.abs_diff_beta2020.max(), chk.abs_diff_dcic2021.max()))
@@ -108,7 +109,7 @@ for k in range(3):
 print("PASS")
 
 # ---------------------------------------------------------------- 6
-show("6/7  PRnet/PertDiT applied their own normalization before subtracting the control (effect on the vector)")
+show("6/7  Effect of total normalization and log1p on 100 example profiles")
 z = np.load(D / "h5ad_demo_100rows.npz")
 X = z["X"].astype(np.float64); Xc = z["X_ctl"].astype(np.float64)
 def normlog(A):
@@ -120,23 +121,29 @@ print("   100 h5ad rows: per-row r(canonical delta, normalize_total+log1p delta)
       % (np.median(cc), cc.min(), cc.max()))
 print("   canonical delta sd %.3f vs re-normalized delta sd %.3f" % (Dc.std(), Dn.std()))
 assert np.median(cc) < 0.999 and np.median(cc) > 0.9
-print("PASS  the two transformed vectors are strongly but not identically related; PRnet/PertDiT are NOT on the canonical scale")
-print("      (code evidence: evidence/training_shims/train_prnet.py lines ~121-140, 383-385; train_pertdit.py ~148-165, 438-443)")
+print("PASS  the two transformations yield correlated but distinct vectors")
 
-# ---------------------------------------------------------------- 7
-show("7/7  Five canonical-model training shims use X and X_ctl without re-normalization")
-print("   code copies: evidence/training_shims/ (sha256 in evidence/training_shims_sha256.csv)")
+if args.training_dir is None:
+    print("Six data checks passed. Source check not run (requires --training-dir).")
+    raise SystemExit(0)
+
+show("7/7  Training source checksums and expression transformations")
+sources = pd.read_csv(HERE / 'evidence/training_shims_sha256.csv')
+assert len(sources) == sources.file.nunique() == 7
+for source in sources.itertuples():
+    content = (args.training_dir / source.file).read_bytes()
+    assert len(content) == source.bytes and hashlib.sha256(content).hexdigest() == source.sha256, source.file
+    print('   SHA256 OK:', source.file)
+for name in ['train_prnet.py', 'train_pertdit.py']:
+    code = (args.training_dir / name).read_text(encoding='utf-8')
+    for profile in ['adata', 'adata_ctrl']:
+        assert f'sc.pp.normalize_total({profile})' in code and f'sc.pp.log1p({profile})' in code
 for fn, key in [("train_ciger.py", "x_deg = (x_pert - x_ctrl)"),
                 ("train_deepce.py", "np.save(os.path.join(pred_dir, \"test_predictions.npy\"), test_predictions)"),
                 ("train_multidcp.py", "test_predictions = (predict_np - x_ctrl_test)"),
                 ("train_transigen.py", "test_predictions = (x2_pred_arr - x1_arr)"),
                 ("train_xpert.py", "predictions/test_predictions.npy   (N, 978)  \u2190 deg_pred  = y_pred - ctl_true")]:
-    txt = (HERE / "evidence/training_shims" / fn).read_text(encoding="utf8", errors="replace")
-    key2 = key.replace("\u2190", "\u2190") if "\u2190" not in txt else key
-    assert (key in txt) or (key2 in txt), (fn, key)
-    print("   found in %-20s: %s" % (fn, key[:70]))
-print("PASS")
-
-print("=" * 78)
-print("ALL CHECKS PASSED")
-print("=" * 78)
+    txt = (args.training_dir / fn).read_text(encoding='utf-8')
+    assert key in txt, fn
+    print('   found in', fn, key[:70])
+print('All seven checks passed.')

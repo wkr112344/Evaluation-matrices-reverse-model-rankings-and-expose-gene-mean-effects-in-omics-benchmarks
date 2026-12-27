@@ -31,5 +31,5 @@
   15.001299858093262
  ],
  "median_sum_2powX_minus_1_over_500_rows": 1068927.5640155259,
- "note": "X is consistent with log2(raw L1000 counts + 1) per well (ceiling 15); it is not library-size normalised and not a z-scored signature. X_ctl is the matched vehicle control in obsm['X_ctl']."
+ "note": "X and X_ctl contain preprocessed expression profiles for treated samples and matched vehicle controls, respectively."
 }

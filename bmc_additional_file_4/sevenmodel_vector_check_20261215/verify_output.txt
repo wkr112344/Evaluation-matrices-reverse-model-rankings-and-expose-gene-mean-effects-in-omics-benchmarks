@@ -22,7 +22,7 @@ PASS  five models -> canonical_expression_delta; PRnet + PertDiT -> model_specif
    X shape: [78453, 978]  X_ctl shape: [78453, 978]
    fixed obs: {'pert_time': ['24.0'], 'pert_time_unit': ['h'], 'pert_dose': ['10.0'], 'pert_dose_unit': ['uM'], 'pert_type': ['trt_cp']}
    X range (500-row sample): [0.0, 15.001299858093262]  median sum(2^X - 1) = 1.07e+06
-   -> X behaves like log2(raw counts + 1) per well (ceiling 15); not library-size normalised, not a z-score signature
+   X and X_ctl: preprocessed treated and matched control expression profiles
    h5ad var['gene_symbol'] == landmark_symbols of 93_gene_map_12328_to_978.json (978/978)
    columns of BOTH Y_beta2020 and Y_dcic2021: [9819, 9838, 8343, 2381, 11928, 4802] ... (internal_col of the same map)
 PASS  one shared 978-gene order for stored predictions and both references; no reordering in S31
@@ -37,9 +37,9 @@ PASS  one shared 978-gene order for stored predictions and both references; no r
    test_identities 682841  sha256=1c488790e6212273d9c16c816253fe83308d064df22353f3c7c4fb3fb0ae7c6c
    slice (first 100 of 15,991 records): prediction mean -0.0743 sd 0.812 | ground truth mean -0.0155 sd 0.711 | control mean 8.506 sd 2.110
    slice per-record r(prediction, ground truth): mean 0.3412 (full array value in stats: 0.3967)
-PASS  prediction is on the difference scale (mean ~0, sd ~0.8), while the matched control is absolute log-expression (~8.4).
+PASS  prediction is on the difference scale (mean ~0, sd ~0.8), while the matched control is on the supplied expression scale (~8.4).
       A score against beta2020/dcic2021 therefore correlates a predicted post-minus-control difference with each reference.
-4/7  S31 was computed from these delivered arrays: exact recomputation for DeepCE records
+4/7  Compare archived DeepCE scores with the 719 stored recomputations
 ------------------------------------------------------------------------------
    records replicated: 719;  max |recomputed - S31| beta2020 = 9.89e-17, dcic2021 = 9.93e-17
    first three:
@@ -54,21 +54,23 @@ PASS  Pearson(prediction, Y_beta2020) and Pearson(prediction, Y_dcic2021) reprod
    A375:BRD-A17883755:24 h:10.0      beta2020 0.078248  dcic2021 -0.057153
    A375:BRD-A30205217:24 h:10.0      beta2020 -0.040562  dcic2021 -0.047511
 PASS
-6/7  PRnet/PertDiT applied their own normalization before subtracting the control (effect on the vector)
+6/7  Effect of total normalization and log1p on 100 example profiles
 ------------------------------------------------------------------------------
    100 h5ad rows: per-row r(canonical delta, normalize_total+log1p delta) median 0.9776, range 0.8871-0.9865
    canonical delta sd 0.714 vs re-normalized delta sd 0.084
-PASS  the two transformed vectors are strongly but not identically related; PRnet/PertDiT are NOT on the canonical scale
-      (code evidence: evidence/training_shims/train_prnet.py lines ~121-140, 383-385; train_pertdit.py ~148-165, 438-443)
-7/7  Five canonical-model training shims use X and X_ctl without re-normalization
+PASS  the two transformations yield correlated but distinct vectors
+7/7  Training source checksums and expression transformations
 ------------------------------------------------------------------------------
-   code copies: evidence/training_shims/ (sha256 in evidence/training_shims_sha256.csv)
-   found in train_ciger.py      : x_deg = (x_pert - x_ctrl)
-   found in train_deepce.py     : np.save(os.path.join(pred_dir, "test_predictions.npy"), test_predictio
-   found in train_multidcp.py   : test_predictions = (predict_np - x_ctrl_test)
-   found in train_transigen.py  : test_predictions = (x2_pred_arr - x1_arr)
-   found in train_xpert.py      : predictions/test_predictions.npy   (N, 978)  ← deg_pred  = y_pred - ct
-PASS
-==============================================================================
-ALL CHECKS PASSED
-==============================================================================
+   SHA256 OK: train_ciger.py
+   SHA256 OK: train_deepce.py
+   SHA256 OK: train_multidcp.py
+   SHA256 OK: train_transigen.py
+   SHA256 OK: train_xpert.py
+   SHA256 OK: train_prnet.py
+   SHA256 OK: train_pertdit.py
+   found in train_ciger.py x_deg = (x_pert - x_ctrl)
+   found in train_deepce.py np.save(os.path.join(pred_dir, "test_predictions.npy"), test_predictio
+   found in train_multidcp.py test_predictions = (predict_np - x_ctrl_test)
+   found in train_transigen.py test_predictions = (x2_pred_arr - x1_arr)
+   found in train_xpert.py predictions/test_predictions.npy   (N, 978)  ← deg_pred  = y_pred - ct
+All seven checks passed.

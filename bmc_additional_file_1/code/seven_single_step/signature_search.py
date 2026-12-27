@@ -25,13 +25,17 @@ def loo(R):
 BENCH=dict(REF); BENCH["MODZ without shared"]=unit(REF["MODZ"]-loo(REF["MODZ"]))
 corr={r:np.array([(P[m]*R).sum(1) for m in MODELS]) for r,R in BENCH.items()}            # models x records
 hit={}
+records=[]
 for r,R in REF.items():
     H=np.zeros((len(MODELS),len(ids)))
     for c in np.unique(cells):
         ix=np.where(cells==c)[0]
         for j,m in enumerate(MODELS):
             S=P[m][ix]@R[ix].T; rk=(S>np.diag(S)[:,None]).sum(1); H[j,ix]=(rk/(len(ix)-1))<=0.05
+            tied=(S==np.diag(S)[:,None]).sum(1)-1
+            records.append(ids.loc[ix,['fold','sample_id','cell','drug']].assign(model=m,library=r,candidates=len(ix),rank=rk+1,tied_others=tied,hit_top5pct=H[j,ix].astype(int)))
     hit[r]=H
+pd.concat(records,ignore_index=True).to_csv(O/'S52_retrieval_records.csv',index=False)
 dmean=lambda X,w:(np.stack([np.bincount(dc,x,nd) for x in X])/np.bincount(dc,minlength=nd))@w/w.sum()
 rng=np.random.default_rng(20261216); W=[np.ones(nd)]+[np.bincount(rng.integers(0,nd,nd),minlength=nd).astype(float) for _ in range(2000)]
 rows_out=[]

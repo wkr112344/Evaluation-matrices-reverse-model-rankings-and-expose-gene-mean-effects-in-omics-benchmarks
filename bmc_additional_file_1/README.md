@@ -8,7 +8,7 @@ Reference signature construction reverses model rankings in a LINCS perturbation
 - Data_guide.md lists the files, column names, row counts and abbreviations.
 - Table_notes.md describes the estimands for the numbered supplementary tables.
 - csv/ contains the study-team tables and the S32–S58 analyses based on supplied scores and external source files.
-- detail/ contains companion tables, the S26 per-row table, the S36 prefilter drug list, the signature lists for S43 and S45 (including the archived frozen-subset mask for S43 used in Table S58), and the S58 CD input manifest and full model/pairwise tables.
+- detail/ contains companion tables, the S26 per-row table, the S36 prefilter drug list, the signature lists for S43 and S45 (including the archived frozen-subset mask for S43 used in Table S58), the S50, S52 and S55 record-level results, and the S58 CD input manifest and full model/pairwise tables.
 - code/ includes analysis and figure scripts. The figure scripts retain earlier numbering. The commands below identify the current panels.
 - code/single_step/ rebuilds the LINCS references for S43–S47. code/seven_single_step/ uses the archived predictions for S48–S52c, S54, S55 and S57 and the archived scores for S36b, and the archived scores for S56a and S56b. code/sciplex3/ covers S53 and S53b. See the README in each directory for inputs and run order.
 - SHA256SUMS records the files as packaged.
@@ -36,8 +36,6 @@ The analysis does not repeat model training or reconstruct raw profiles. The G2C
 
 ## Provenance
 
-The post hoc code, table summaries, documentation and figure data were prepared with assistance from ChatGPT (OpenAI). The Methods describe the scope and validation checks. Source datasets and original models have their own terms and are cited in the manuscript.
+Kairui Wei used ChatGPT (OpenAI) for language editing, revision of selected sentences and reference formatting. The authors are responsible for the manuscript, analyses and conclusions.
 
-## Earlier snapshot
-
-The [original analysis repository](https://github.com/wkr112344/Evaluation-matrices-reverse-model-rankings-and-expose-gene-mean-effects-in-omics-benchmarks) identifies the data and code for the earlier study version with tag `gigascience-submission-20261209`. The snapshot retains its earlier manuscript title and numbering. Figure and table numbers differ from that snapshot. Use this archive and the manuscript for the current numbering. The benchmark-target comparison is Table A in Additional file 2. Original table identifiers are retained, including gaps; the core numerical files are unchanged from the previous analysis version.
+The [analysis repository](https://github.com/wkr112344/Evaluation-matrices-reverse-model-rankings-and-expose-gene-mean-effects-in-omics-benchmarks) provides aligned LINCS references, frozen G2CP predictions and Additional files 1 and 4 at tag [`bmc-genomics-submission-v18.3`](https://github.com/wkr112344/Evaluation-matrices-reverse-model-rankings-and-expose-gene-mean-effects-in-omics-benchmarks/tree/bmc-genomics-submission-v18.3).

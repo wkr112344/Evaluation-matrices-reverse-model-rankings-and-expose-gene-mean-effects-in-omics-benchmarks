@@ -1,10 +1,10 @@
 # Reference signature construction reverses model rankings in a LINCS perturbation prediction benchmark
 
-> **Current submission package: BMC Genomics v18.2.** Start at [MANUSCRIPT_MAP.md](MANUSCRIPT_MAP.md).
-> The submission snapshot is tag `bmc-genomics-submission-v18.2`. Earlier tags are retained for traceability.
+> **Current submission package: BMC Genomics v18.3.** Start at [MANUSCRIPT_MAP.md](MANUSCRIPT_MAP.md).
+> The submission snapshot is tag `bmc-genomics-submission-v18.3`. Earlier tags are retained for traceability.
 > The repository URL retains the earlier title slug; renaming it would break the citation in the manuscript.
 
-Reproducibility package for the manuscript submitted to BMC Genomics (Research article, Transcriptomic Methods). It contains the analysis and figure-build code, frozen predictions and reference matrices, and the numbered supplementary files. An earlier version was submitted to GigaScience.
+The BMC Genomics reproducibility package contains analysis code, frozen predictions, reference matrices and the contents of Additional files 1 and 4.
 
 > **Scope.** This repository is the reproducibility package only. The G2CP modelling framework described in the companion preprint is a separate project at <https://github.com/wkr112344/G2CP-virtual-cell/tree/master/platform>. Nothing from that platform is needed here: the reported contrasts are re-derived from frozen predictions.
 
@@ -12,19 +12,19 @@ Reproducibility package for the manuscript submitted to BMC Genomics (Research a
 
 - **BMC Genomics submission (current):**
   - [`MANUSCRIPT_MAP.md`](MANUSCRIPT_MAP.md) - manuscript item to repository path
-  - [`bmc_additional_file_1/`](bmc_additional_file_1/) - Additional file 1: Tables S1-S58, record-level data and code, byte-identical to the submitted ZIP (`SHA256SUMS`)
+  - [`bmc_additional_file_1/`](bmc_additional_file_1/) - Additional file 1: Tables S1-S58, record-level data and code, matching the unpacked submission files (`SHA256SUMS`)
   - [`bmc_additional_file_4/`](bmc_additional_file_4/) - Additional file 4: verification of the seven models' prediction vectors
   - Additional files 2 and 3 (supplementary text and figures) are submitted with the manuscript only
 - **Original analysis package (earlier numbering S1-S31):** [`REPRODUCTION_MAP.md`](REPRODUCTION_MAP.md), [`zenodo/supplementary/INDEX.md`](zenodo/supplementary/INDEX.md), [`zenodo/source_data/`](zenodo/source_data/), [`zenodo/supplementary/`](zenodo/supplementary/), and [`github/analysis/`](github/analysis/).
 
 ## Submission snapshots
 
-The state used for the v18.2 submission package is the snapshot tagged **`bmc-genomics-submission-v18.2`**:
+Version 18.3 adds record-level exports for Tables S50, S52 and S55 and updates the prediction vector checks in Additional file 4. To retrieve this snapshot:
 
 ```bash
 git clone https://github.com/wkr112344/Evaluation-matrices-reverse-model-rankings-and-expose-gene-mean-effects-in-omics-benchmarks.git
 cd Evaluation-matrices-reverse-model-rankings-and-expose-gene-mean-effects-in-omics-benchmarks
-git checkout bmc-genomics-submission-v18.2
+git checkout bmc-genomics-submission-v18.3
 ```
 
 The earlier GigaScience submission snapshot is kept as tag `gigascience-submission-20261209` for traceability. `CITATION.cff` names this repository, and the manuscript cites it by URL.
@@ -32,7 +32,7 @@ The earlier GigaScience submission snapshot is kept as tag `gigascience-submissi
 ## What is in the repository
 
 - `bmc_additional_file_1/` - Additional file 1: Tables S1-S58, record-level data, figure data and analysis code for the BMC Genomics submission; `SHA256SUMS` lists hashes for every file
-- `bmc_additional_file_4/sevenmodel_vector_check_20261215/` - self-contained check of the seven models' prediction vectors; run `python verify_sevenmodel_vectors.py` inside that folder
+- `bmc_additional_file_4/sevenmodel_vector_check_20261215/` - prediction vector checks and upstream source hashes (`MANIFEST_SHA256.csv`)
 - `MANUSCRIPT_MAP.md` - mapping from each current manuscript item to its file in this repository
 - `zenodo/source_data/` - frozen G2CP prediction matrices (11,275 x 978) and aligned LINCS reference matrices
 - `zenodo/supplementary/` - original supplementary tables S1-S31 plus S17b/S17c, with `INDEX.md` and `analysis_artifacts/`
@@ -44,17 +44,20 @@ The earlier GigaScience submission snapshot is kept as tag `gigascience-submissi
 - `MANIFEST.csv` - inventory of the original analysis package (404 entries)
 - `EXPECTED_OUTPUTS.json` - expected audit values
 - `run_all.sh`, `requirements_freeze.txt` - reproduction driver and pinned Python 3.11 environment
-- `AI_USE_RECORD.md` - AI-use statement
+- `AI_USE_RECORD.md` - manuscript editing declaration
 - `LICENSE`, `LICENSE_CODE.txt`, `LICENSE_DATA.txt` - licences
 
 ## How to verify
 
-Quick checks:
+From the repository root:
 
 ```bash
-cd bmc_additional_file_4/sevenmodel_vector_check_20261215 && python verify_sevenmodel_vectors.py
-cd bmc_additional_file_1 && sha256sum -c SHA256SUMS
+(cd bmc_additional_file_1; sha256sum -c SHA256SUMS)
+python bmc_additional_file_1/code/seven_single_step/reproduce_S58.py --af1-root bmc_additional_file_1
+python bmc_additional_file_4/sevenmodel_vector_check_20261215/verify_sevenmodel_vectors.py
 ```
+
+The vector script runs six checks on the supplied files. To check the seven upstream source files as well, pass `--training-dir` pointing to `experiments/_shared/training` in [Bai et al.'s repository](https://github.com/baijinming97/drug-perturbation-benchmark). The expected hashes are in `evidence/training_shims_sha256.csv` under Additional file 4.
 
 For the original analyses, run `./run_all.sh` from a fresh checkout. It rebuilds S5/S6/S9 from the archived per-cell scores, checks key numbers against `EXPECTED_OUTPUTS.json`, and optionally rebuilds the raw DepMap tables with `--data <pkg-root>` (raw pkg1-4 matrices are large and rebuilt from public sources; see `DATA_SOURCES.md`). The checker resolves all paths relative to the script and accepts `--expected`, `--data` and `--manuscript`.
 
@@ -70,7 +73,7 @@ Checking convention: key numbers tolerate 5e-4, interval endpoints 1e-3. Compare
 ├── DATA_SOURCES.md                             # where every input comes from, how to rebuild it
 ├── MANIFEST.csv  EXPECTED_OUTPUTS.json         # inventory / expected audit values
 ├── run_all.sh  requirements_freeze.txt         # reproduction driver / pinned environment
-├── AI_USE_RECORD.md                            # AI-use statement
+├── AI_USE_RECORD.md                            # Manuscript editing declaration
 ├── bmc_additional_file_1/                      # Additional file 1 (S1-S58, data, code)
 ├── bmc_additional_file_4/                      # Additional file 4 (vector verification)
 ├── github/
@@ -117,7 +120,7 @@ Nothing in this package points at a particular machine. Scripts that read files 
   title={Reference signature construction reverses model rankings in a LINCS perturbation prediction benchmark},
   author={Wei, Kairui and Wang, Yayu and Ren, Jiayi and Zhan, Lijing and Qi, Canyang and Li, Shuyi and Aishan, Muladili and Yu, Guanglei and Bi, Xuehua},
   year={2026},
-  howpublished={Reproduction snapshot, tag bmc-genomics-submission-v18.2}
+  howpublished={Reproduction snapshot, tag bmc-genomics-submission-v18.3}
 }
 ```
 
