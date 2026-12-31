@@ -38,4 +38,4 @@ The analysis does not repeat model training or reconstruct raw profiles. The G2C
 
 Kairui Wei used ChatGPT (OpenAI) for language editing, revision of selected sentences and reference formatting. The authors are responsible for the manuscript, analyses and conclusions.
 
-The [analysis repository](https://github.com/wkr112344/Evaluation-matrices-reverse-model-rankings-and-expose-gene-mean-effects-in-omics-benchmarks) provides aligned LINCS references, frozen G2CP predictions and Additional files 1 and 4 at tag [`bmc-genomics-submission-v18.3`](https://github.com/wkr112344/Evaluation-matrices-reverse-model-rankings-and-expose-gene-mean-effects-in-omics-benchmarks/tree/bmc-genomics-submission-v18.3).
+The [analysis repository](https://github.com/wkr112344/Evaluation-matrices-reverse-model-rankings-and-expose-gene-mean-effects-in-omics-benchmarks) provides aligned LINCS references, frozen G2CP predictions and Additional files 1 and 4 at tag [`bmc-genomics-submission-v18.4`](https://github.com/wkr112344/Evaluation-matrices-reverse-model-rankings-and-expose-gene-mean-effects-in-omics-benchmarks/tree/bmc-genomics-submission-v18.4).

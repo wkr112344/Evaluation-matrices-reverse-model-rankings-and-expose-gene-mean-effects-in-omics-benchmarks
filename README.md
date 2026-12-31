@@ -1,7 +1,7 @@
 # Reference signature construction reverses model rankings in a LINCS perturbation prediction benchmark
 
-> **Current submission package: BMC Genomics v18.3.** Start at [MANUSCRIPT_MAP.md](MANUSCRIPT_MAP.md).
-> The submission snapshot is tag `bmc-genomics-submission-v18.3`. Earlier tags are retained for traceability.
+> **Current submission package: BMC Genomics v18.4.** Start at [MANUSCRIPT_MAP.md](MANUSCRIPT_MAP.md).
+> The submission snapshot is tag `bmc-genomics-submission-v18.4`. Earlier tags are retained for traceability.
 > The repository URL retains the earlier title slug; renaming it would break the citation in the manuscript.
 
 The BMC Genomics reproducibility package contains analysis code, frozen predictions, reference matrices and the contents of Additional files 1 and 4.
@@ -24,7 +24,7 @@ Version 18.3 adds record-level exports for Tables S50, S52 and S55 and updates t
 ```bash
 git clone https://github.com/wkr112344/Evaluation-matrices-reverse-model-rankings-and-expose-gene-mean-effects-in-omics-benchmarks.git
 cd Evaluation-matrices-reverse-model-rankings-and-expose-gene-mean-effects-in-omics-benchmarks
-git checkout bmc-genomics-submission-v18.3
+git checkout bmc-genomics-submission-v18.4
 ```
 
 The earlier GigaScience submission snapshot is kept as tag `gigascience-submission-20261209` for traceability. `CITATION.cff` names this repository, and the manuscript cites it by URL.
@@ -116,11 +116,11 @@ Nothing in this package points at a particular machine. Scripts that read files 
 ## Citation
 
 ```bibtex
-@misc{wei2026evaluationmatrices,
+@misc{wei2027evaluationmatrices,
   title={Reference signature construction reverses model rankings in a LINCS perturbation prediction benchmark},
   author={Wei, Kairui and Wang, Yayu and Ren, Jiayi and Zhan, Lijing and Qi, Canyang and Li, Shuyi and Aishan, Muladili and Yu, Guanglei and Bi, Xuehua},
-  year={2026},
-  howpublished={Reproduction snapshot, tag bmc-genomics-submission-v18.3}
+  year={2027},
+  howpublished={Reproduction snapshot, tag bmc-genomics-submission-v18.4}
 }
 ```
 
